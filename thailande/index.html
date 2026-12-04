@@ -730,7 +730,7 @@
   <div style="padding:16px 16px 0"><button class="assur-edit" style="margin:0" onclick="relock()">🔒 Verrouiller l'app</button></div>
 
   <div class="disclaimer">Les informations ci-dessus (visa, taux de change, prises) sont données à titre indicatif et peuvent changer — pense à les <b>vérifier avant le départ</b> (Affaires étrangères Belgique · diplomatie.belgium.be / consulat de Thaïlande).</div>
-  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v66</b> · mise à jour auto</div>
+  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v67</b> · mise à jour auto</div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -845,7 +845,7 @@ const PLACES=[
   {n:'Aéroport de Phuket (HKT)',lat:8.1132,lng:98.3169,ic:'✈️',grp:'Transport',d:'Vol retour Phuket → Bangkok · ~1er janv'},
   {n:'500 Rai Floating Resort',lat:8.9760,lng:98.6870,ic:'🛶',grp:'Khao Sok',stop:3,d:'Étape 3 · 23 → 25 déc · lac Cheow Lan'},
   {n:'Lac Cheow Lan (Ratchaprapha)',lat:8.9755,lng:98.7930,ic:'🏞️',grp:'Khao Sok',d:'Kayak, longtail, jungle'},
-  {n:'Nirvana Beach Resort',lat:7.5450,lng:99.0450,ic:'🏝️',grp:'Koh Lanta',stop:4,d:'Étape 4 · 25 → 29 déc · chambre jacuzzi front de mer'},
+  {n:'Nirvana Beach Resort',lat:7.5450,lng:99.0450,ic:'🏝️',grp:'Koh Lanta',stop:4,d:'Étape 4 · 25 → 29 déc · villa 2 ch. piscine + jacuzzi'},
   {n:'Koh Rok',lat:7.2130,lng:99.0730,ic:'🤿',grp:'Koh Lanta',d:'Excursion speedboat · 27 déc · snorkeling'},
   {n:'Koh Haa',lat:7.4350,lng:99.0200,ic:'🐠',grp:'Koh Lanta',d:'Excursion speedboat · 27 déc · récifs'},
   {n:'Santhiya Koh Yao Yai Resort & Spa',lat:8.0600,lng:98.5800,ic:'🏖️',grp:'Koh Yao Yai',stop:5,d:'Étape 5 · 29 déc → 1 janv · Nouvel An'}
@@ -907,7 +907,7 @@ const PLAN=[
   ]},
   {step:'Koh Lanta', days:[
     {n:10,name:'Villa les pieds dans l\'eau',vibe:'🏝️',date:'Ven 25 déc',items:[
-      {time:'',dot:'hotel',ic:'🏝️',t:'Check-in — Nirvana Beach Resort',sub:'4 nuits · chambre 2 lits front de mer · jacuzzi',resa:'hotel-lanta',rl:'Nirvana Beach Resort (Koh Lanta)',waze:'7.5450,99.0450'},
+      {time:'',dot:'hotel',ic:'🏝️',t:'Check-in — Nirvana Beach Resort',sub:'4 nuits · villa 2 ch. front de mer · piscine + jacuzzi',resa:'hotel-lanta',rl:'Nirvana Beach Resort (Koh Lanta)',waze:'7.5450,99.0450'},
       {time:'Soir',dot:'food',ic:'🌅',t:'Coucher de soleil sur la plage',sub:'Dîner pieds dans le sable'}
     ]},
     {n:11,name:'Plages & excursion Koh Rok',vibe:'🤿',date:'Sam 26 → Lun 28 déc',items:[
@@ -951,7 +951,7 @@ const RESA=[
     {key:'hotel-bkk',ic:'🏨',name:'Sivatel Bangkok Hotel',desc:'18 → 20 déc · 2 nuits',stay:{place:'Bangkok',grp:'Bangkok',ci:'18 déc',co:'20 déc',nights:2,room:'Family Suite · 2 ch.'},mailq:'Sivatel Bangkok',info:['Sivatel Bangkok · 53 Wittayu Rd, Lumpini, Pathumwan','Check-in 18 déc (dès 14h) · check-out 20 déc (12h)','2 Bedroom Family Suite · petit-déjeuner inclus','Tél +66 2 309 5000 · conf. 6764.515.008','Parking & WiFi gratuits'],drive:[{n:'Confirmation Sivatel',u:'https://drive.google.com/file/d/1NPgY9bof7cuI0xOlTka-h-JOaIYzd9de/view'}]},
     {key:'hotel-cnx',ic:'🏨',name:'Pingviman Hotel',desc:'Chiang Mai · 21 → 23 déc',stay:{place:'Chiang Mai',grp:'Chiang Mai',ci:'21 déc',co:'23 déc',nights:2,room:'Presidential Suite'},mailq:'Pingviman',info:['Pingviman Hotel · 92 Sam Lan Rd, Phra Sing, Chiang Mai','Check-in 21 déc (dès 14h) · check-out 23 déc (12h)','Presidential Suite · petit-déjeuner inclus','💵 À régler à l\'hôtel : 11 964,60 ฿ (~315 €)','Tél +66 53 281 799 · conf. 5406.096.853'],drive:[{n:'Confirmation Pingviman',u:'https://drive.google.com/file/d/1SUkeF-rTUxBrlFtSlJtDzt7X0tgXBMUT/view'}]},
     {key:'hotel-khaosok',ic:'🛶',name:'500 Rai Floating Resort',desc:'Khao Sok · 23 → 25 déc',stay:{place:'Khao Sok',grp:'Khao Sok',ci:'23 déc',co:'25 déc',nights:2,room:'Villa flottante sur le lac'},mailq:'500 Rai Floating Resort',info:['500 Rai Floating Resort · lac Cheow Lan, Khao Sok','⚠️ Accès uniquement en bateau longtail','Check-in 23 déc (14h–18h) · check-out 25 déc (9h–10h)','Villa · petit-déjeuner inclus · tél +66 95 410 0088','Frais parc national ~300฿/pers · caution 2000฿ (cash)','Conf. 6325.031.288 · WiFi payant'],drive:[{n:'Confirmation 500 Rai',u:'https://drive.google.com/file/d/1bYNfKlGU9Ix_lz0heRUWLTRk2bC0VB2r/view'}],web:'https://www.500rai.com',webLabel:'Site du resort'},
-    {key:'hotel-lanta',ic:'🏝️',name:'Nirvana Beach Resort',desc:'Koh Lanta · 25 → 29 déc · chambre 2 lits front de mer · jacuzzi',stay:{place:'Koh Lanta',grp:'Koh Lanta',ci:'25 déc',co:'29 déc',nights:4,room:'Two Bed Beach Front Jacuzzi (ch. 601)'},mailq:'Nirvana Koh Lanta',info:['Nirvana Beach Resort & Spa · 9 M.6 Koh Lanta Yai, Krabi','Check-in 25 déc · check-out 29 déc · 4 nuits','Two Bed Beach Front Jacuzzi (surclassement) · ch. 601','Petit-déjeuner inclus · tél +66 75 855 299','Réf. 51914'],drive:[{n:'Confirmation Nirvana',u:'https://drive.google.com/file/d/1edd1Y5Rh1YclMKCD_4w1XXj-sxOb3_67/view'}],web:'https://www.nirvanalanta.com',webLabel:'Site du resort'},
+    {key:'hotel-lanta',ic:'🏝️',name:'Nirvana Beach Resort',desc:'Koh Lanta · 25 → 29 déc · villa 2 ch. front de mer · piscine + jacuzzi',stay:{place:'Koh Lanta',grp:'Koh Lanta',ci:'25 déc',co:'29 déc',nights:4,room:'Villa 2 chambres front de mer · piscine privée + jacuzzi (duplex, ch. 601)'},mailq:'Nirvana Koh Lanta',info:['Nirvana Beach Resort & Spa · 9 M.6 Koh Lanta Yai, Krabi','Check-in 25 déc · check-out 29 déc · 4 nuits','Beachfront Jacuzzi Pool Villa — 2 chambres (duplex ~265 m²) · surclassement · ch. 601','🏊 Piscine privée + 🛁 jacuzzi · front de mer','Petit-déjeuner inclus · tél +66 75 855 299','Réf. 51914'],drive:[{n:'Confirmation Nirvana',u:'https://drive.google.com/file/d/1edd1Y5Rh1YclMKCD_4w1XXj-sxOb3_67/view'}],web:'https://www.nirvanalanta.com',webLabel:'Site du resort'},
     {key:'hotel-kohyao',ic:'🏖️',name:'Santhiya Koh Yao Yai',desc:'29 déc → 1er janv · Nouvel An',stay:{place:'Koh Yao Yai',grp:'Koh Yao Yai',ci:'29 déc',co:'1 janv',nights:3,room:'Deluxe Sea View · 2 ch.'},mailq:'Santhiya Koh Yao Yai',info:['Santhiya Koh Yao Yai Resort & Spa','Check-in 29 déc · check-out 1er janv · Nouvel An','Famille 4 pers · 2 chambres','Réf. 900362810073','Transfert speedboat inclus (voir Transferts)'],local:[{n:'Confirmation Santhiya',u:'docs/santhiya-hotel.html'}],web:'https://www.santhiya.com',webLabel:'Site du resort'}
   ]},
   {label:'Transferts',ic:'🚐',items:[
@@ -1000,7 +1000,7 @@ const PAY_PAID=[
   {n:'Train de nuit 1re classe (4 pers)',sub:'548 USD · 20 déc',eur:510},
   {n:'Hôtel Sivatel (Bangkok)',sub:'22 947 ฿ · 2 nuits',eur:604},
   {n:'Hôtel 500 Rai (villa, Khao Sok)',sub:'57 000 ฿ · 2 nuits',eur:1503},
-  {n:'Hôtel Nirvana (Koh Lanta)',sub:'118 900 ฿ net · 4 nuits (ch. 2 lits front de mer · jacuzzi)',eur:3129},
+  {n:'Hôtel Nirvana (Koh Lanta)',sub:'118 900 ฿ net · 4 nuits (villa 2 ch. front de mer · piscine + jacuzzi)',eur:3129},
   {n:'Hôtel Santhiya (Koh Yao Yai)',sub:'71 400 ฿ · 3 nuits',eur:1879},
   {n:'Transferts 500 Rai (arrivée + van)',sub:'13 000 ฿',eur:342},
   {n:'Transfert Santhiya → Phuket',sub:'10 000 ฿ · 1er janv',eur:263},
@@ -1372,7 +1372,7 @@ function renderResaGroups(){
   document.getElementById('resa-count').textContent=withDoc+' / '+total+' réservations avec document';
 }
 /* ===================== VISIONNEUSE DE DOCUMENT (dans l'app) ===================== */
-const APP_V='66'; /* bump à chaque changement de contenu des docs/ */
+const APP_V='67'; /* bump à chaque changement de contenu des docs/ */
 function openDoc(url,title){
   document.getElementById('doc-title').textContent=title||'Document';
   document.getElementById('doc-frame').src=url+(url.indexOf('?')<0?('?v='+APP_V):'');

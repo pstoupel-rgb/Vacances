@@ -505,7 +505,7 @@
 <div id="splash"><div class="splash-inner">
   <div class="splash-badge"><div class="splash-icon">🐘</div></div>
   <div class="splash-name">Thaïlande</div>
-  <div class="splash-sub">Noël en famille · 18 déc → 1 janv</div>
+  <div class="splash-sub">Noël en famille · 17 déc → 2 janv</div>
   <div class="splash-bar"><span></span></div>
 </div></div>
 
@@ -637,7 +637,7 @@
     </div>
   </div>
 
-  <div class="disclaimer">🐘 Notre voyage de Noël (18 déc → 1er janv). Attache tes billets et confirmations dans l'onglet <b>Résa</b> (PNR, n° de résa, passeports) : ils restent stockés <b>sur ton téléphone, hors-ligne</b> — rien n'est mis en ligne.</div>
+  <div class="disclaimer">🐘 Notre voyage de Noël (17 déc → 2 janv). Attache tes billets et confirmations dans l'onglet <b>Résa</b> (PNR, n° de résa, passeports) : ils restent stockés <b>sur ton téléphone, hors-ligne</b> — rien n'est mis en ligne.</div>
 </div>
 
 <!-- ============ PLANNING ============ -->
@@ -730,7 +730,7 @@
   <div style="padding:16px 16px 0"><button class="assur-edit" style="margin:0" onclick="relock()">🔒 Verrouiller l'app</button></div>
 
   <div class="disclaimer">Les informations ci-dessus (visa, taux de change, prises) sont données à titre indicatif et peuvent changer — pense à les <b>vérifier avant le départ</b> (Affaires étrangères Belgique · diplomatie.belgium.be / consulat de Thaïlande).</div>
-  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v68</b> · mise à jour auto</div>
+  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v69</b> · mise à jour auto</div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -930,8 +930,8 @@ const PLAN=[
     ]},
     {n:15,name:'Nouvel An & retour',vibe:'🏠',date:'Ven 1 janv',items:[
       {time:'15h',dot:'boat',ic:'✈️',t:'Transfert Koh Yao Yai → aéroport Phuket',sub:'✓ Payé · speedboat partagé + navette · prise en charge 15h (vol TG218 19h25)',resa:'transfert-kohyao',rl:'Transfert Koh Yao Yai → aéroport Phuket'},
-      {time:'',dot:'plane',ic:'✈️',t:'Vol Phuket → Bangkok',sub:'Thai Airways · vol domestique',resa:'vol-hkt-bkk',rl:'Vol Phuket → Bangkok',waze:'8.1132,98.3169'},
-      {time:'Soir',dot:'plane',ic:'✈️',t:'Vol Bangkok → Bruxelles',sub:'Thai Airways · la tête pleine de souvenirs 🐘',resa:'vol-retour',rl:'Vol retour Bangkok → Bruxelles'}
+      {time:'19h25',dot:'plane',ic:'✈️',t:'Vol Phuket → Bangkok',sub:'TG218 · 19h25 → 21h00 · dernier vol avant le retour',resa:'vol-hkt-bkk',rl:'Vol Phuket → Bangkok',waze:'8.1132,98.3169'},
+      {time:'00h30',dot:'plane',ic:'✈️',t:'Vol retour Bangkok → Bruxelles',sub:'TG934 · nuit du 1→2 janv · 00h30 → Bruxelles 07h05 · correspondance ~3h30 à Suvarnabhumi 🐘',resa:'vol-retour',rl:'Vol retour Bangkok → Bruxelles'}
     ]}
   ]}
 ];
@@ -1372,7 +1372,7 @@ function renderResaGroups(){
   document.getElementById('resa-count').textContent=withDoc+' / '+total+' réservations avec document';
 }
 /* ===================== VISIONNEUSE DE DOCUMENT (dans l'app) ===================== */
-const APP_V='68'; /* bump à chaque changement de contenu des docs/ */
+const APP_V='69'; /* bump à chaque changement de contenu des docs/ */
 function openDoc(url,title){
   document.getElementById('doc-title').textContent=title||'Document';
   document.getElementById('doc-frame').src=url+(url.indexOf('?')<0?('?v='+APP_V):'');

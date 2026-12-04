@@ -730,7 +730,7 @@
   <div style="padding:16px 16px 0"><button class="assur-edit" style="margin:0" onclick="relock()">🔒 Verrouiller l'app</button></div>
 
   <div class="disclaimer">Les informations ci-dessus (visa, taux de change, prises) sont données à titre indicatif et peuvent changer — pense à les <b>vérifier avant le départ</b> (Affaires étrangères Belgique · diplomatie.belgium.be / consulat de Thaïlande).</div>
-  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v69</b> · mise à jour auto</div>
+  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v70</b> · mise à jour auto</div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -902,7 +902,7 @@ const PLAN=[
     ]},
     {n:9,name:'Cap sur Koh Lanta',vibe:'🎁',date:'Ven 25 déc',items:[
       {time:'Matin',dot:'free',ic:'🎁',t:'Matin de Noël sur le lac',sub:''},
-      {time:'10h',dot:'boat',ic:'🚐',t:'Transfert vers Koh Lanta',sub:'✓ 500 Rai → Nopparat Thara Pier (Ao Nang) ~14h30, puis bateau/van jusqu\'au Nirvana (à confirmer)',resa:'transfert-lanta',rl:'Transfert Khao Sok → Koh Lanta'}
+      {time:'10h',dot:'boat',ic:'🚐',t:'Transfert vers Koh Lanta',sub:'✓ 500 Rai → Nopparat Thara Pier (Ao Nang) ~14h30, puis speedboat privé Lanta GZ → Nirvana',resa:'transfert-lanta',rl:'Transfert Khao Sok → Koh Lanta'}
     ]}
   ]},
   {step:'Koh Lanta', days:[
@@ -1022,7 +1022,7 @@ function openPayments(){
   h+=PAY_DEPOSIT.map(x=>'<div class="pay-item dep"><div class="pi-n"><b>'+x.n+'</b><span>'+x.sub+'</span></div><div class="pi-a"><b>'+fmtBaht(x.thb)+' ฿</b><span>remboursable</span></div></div>').join('');
   h+='<div class="pay-sec2">✅ Déjà payé ('+fmtBaht(paidEur)+' €)</div>';
   h+=PAY_PAID.map(x=>'<div class="pay-item ok"><div class="pi-n"><b>'+x.n+'</b><span>'+x.sub+'</span></div><div class="pi-a"><b>'+(x.eur?('~'+fmtBaht(x.eur)+' €'):'à confirmer')+'</b></div></div>').join('');
-  h+='<div class="pay-paidnote" style="margin-top:14px">Montants indicatifs (1 € ≈ '+CONV_RATE+' ฿ · train en USD). Les 2 transferts Lanta GZ (arrivée/départ) restent à confirmer. Hors repas, boissons, pourboires, taxis, SIM & extras. Caution 500 Rai remboursable au départ.</div>';
+  h+='<div class="pay-paidnote" style="margin-top:14px">Montants indicatifs (1 € ≈ '+CONV_RATE+' ฿ · train en USD). Hors repas, boissons, pourboires, taxis intra-ville, SIM & extras. Caution 500 Rai remboursable au départ.</div>';
   document.getElementById('pay-view').innerHTML=h;
   document.getElementById('pay-modal').classList.add('open');
 }
@@ -1372,7 +1372,7 @@ function renderResaGroups(){
   document.getElementById('resa-count').textContent=withDoc+' / '+total+' réservations avec document';
 }
 /* ===================== VISIONNEUSE DE DOCUMENT (dans l'app) ===================== */
-const APP_V='69'; /* bump à chaque changement de contenu des docs/ */
+const APP_V='70'; /* bump à chaque changement de contenu des docs/ */
 function openDoc(url,title){
   document.getElementById('doc-title').textContent=title||'Document';
   document.getElementById('doc-frame').src=url+(url.indexOf('?')<0?('?v='+APP_V):'');

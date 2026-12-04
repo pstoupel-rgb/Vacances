@@ -730,7 +730,7 @@
   <div style="padding:16px 16px 0"><button class="assur-edit" style="margin:0" onclick="relock()">🔒 Verrouiller l'app</button></div>
 
   <div class="disclaimer">Les informations ci-dessus (visa, taux de change, prises) sont données à titre indicatif et peuvent changer — pense à les <b>vérifier avant le départ</b> (Affaires étrangères Belgique · diplomatie.belgium.be / consulat de Thaïlande).</div>
-  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v67</b> · mise à jour auto</div>
+  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v68</b> · mise à jour auto</div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -834,7 +834,7 @@ const PLACES=[
   {n:'Wat Pho (Bouddha couché)',lat:13.7465,lng:100.4927,ic:'🛕',grp:'Bangkok',d:'À 5 min du Grand Palais'},
   {n:'Wat Arun (temple de l\'Aube)',lat:13.7437,lng:100.4889,ic:'🛕',grp:'Bangkok',d:'Traversée en bateau'},
   {n:'Marchés flottants de Thonburi',lat:13.7794,lng:100.4562,ic:'🛶',grp:'Bangkok',d:'Journée guidée · 19 déc'},
-  {n:'Tour à vélo — Co van Kessel',lat:13.7607,lng:100.4959,ic:'🚲',grp:'Bangkok',d:'18 déc · 13h–16h'},
+  {n:'Tour à vélo — Co van Kessel',lat:13.7607,lng:100.4959,ic:'🚲',grp:'Bangkok',d:'18 déc · 14h–17h'},
   {n:'Wat Prayoon',lat:13.7386,lng:100.4908,ic:'🐢',grp:'Bangkok',d:'Tortues · 19 déc'},
   {n:'Gare Krung Thep Aphiwat',lat:13.8028,lng:100.5397,ic:'🚉',grp:'Bangkok',d:'Train de nuit · 20 déc 18h40'},
   {n:'Pingviman Hotel',lat:18.7855,lng:98.9855,ic:'🏨',grp:'Chiang Mai',stop:2,d:'Étape 2 · 21 → 23 déc'},
@@ -857,7 +857,7 @@ const PLAN=[
     {n:1,name:'Arrivée à Bangkok',vibe:'✈️',date:'Ven 18 déc',items:[
       {time:'Matin',dot:'plane',ic:'✈️',t:'Arrivée à Bangkok',sub:'Vol Thai Airways depuis Bruxelles',resa:'vol-aller',rl:'Vol Bruxelles → Bangkok'},
       {time:'',dot:'hotel',ic:'🏨',t:'Check-in — Sivatel Bangkok Hotel',sub:'2 nuits · récupération du décalage',resa:'hotel-bkk',rl:'Hôtel Bangkok — Sivatel',waze:'13.7407,100.5403'},
-      {time:'13h',dot:'activity',ic:'🚲',t:'Tour à vélo de Bangkok — Co van Kessel',sub:'13h–16h · ruelles, canaux & marchés cachés',resa:'velo-bangkok',rl:'Tour à vélo — Co van Kessel',waze:'13.7607,100.4959'},
+      {time:'14h',dot:'activity',ic:'🚲',t:'Tour à vélo de Bangkok — Co van Kessel',sub:'14h–17h · ruelles, canaux & marchés cachés',resa:'velo-bangkok',rl:'Tour à vélo — Co van Kessel',waze:'13.7607,100.4959'},
       {time:'Soir',dot:'food',ic:'🍜',t:'Premier dîner thaï',sub:'Pad thaï, mango sticky rice…'}
     ]},
     {n:2,name:'Bangkok · marchés flottants',vibe:'🛶',date:'Sam 19 déc',items:[
@@ -929,7 +929,7 @@ const PLAN=[
       {time:'31 déc',dot:'food',ic:'🎆',t:'Réveillon du Nouvel An',sub:'Bonne année en famille ! ✨'}
     ]},
     {n:15,name:'Nouvel An & retour',vibe:'🏠',date:'Ven 1 janv',items:[
-      {time:'15h',dot:'boat',ic:'✈️',t:'Transfert Koh Yao Yai → aéroport Phuket',sub:'✓ Payé · van + speedboat Santhiya · prise en charge 15h (vol TG218 19h25)',resa:'transfert-kohyao',rl:'Transfert Koh Yao Yai → aéroport Phuket'},
+      {time:'15h',dot:'boat',ic:'✈️',t:'Transfert Koh Yao Yai → aéroport Phuket',sub:'✓ Payé · speedboat partagé + navette · prise en charge 15h (vol TG218 19h25)',resa:'transfert-kohyao',rl:'Transfert Koh Yao Yai → aéroport Phuket'},
       {time:'',dot:'plane',ic:'✈️',t:'Vol Phuket → Bangkok',sub:'Thai Airways · vol domestique',resa:'vol-hkt-bkk',rl:'Vol Phuket → Bangkok',waze:'8.1132,98.3169'},
       {time:'Soir',dot:'plane',ic:'✈️',t:'Vol Bangkok → Bruxelles',sub:'Thai Airways · la tête pleine de souvenirs 🐘',resa:'vol-retour',rl:'Vol retour Bangkok → Bruxelles'}
     ]}
@@ -958,10 +958,10 @@ const RESA=[
     {key:'transfert-khaosok',ic:'🚐',name:'Surat Thani → 500 Rai',desc:'✓ Réservé & payé · via le resort · 23 déc',mailq:'500 Rai Floating Resort',info:['✓ Réservé et payé via le resort 500 Rai','Surat Thani (aéroport) → ponton → bateau lac Cheow Lan','23 déc · le resort reconfirme 7 jours avant','Lié à la réservation 500 Rai 6325031288'],local:[{n:'Détail du transfert',u:'docs/transfert-500rai.html'}]},
     {key:'transfert-lanta',ic:'🚐',name:'Khao Sok → Koh Lanta',desc:'✓ Payé · 500 Rai → Nopparat Thara · 25 déc',mailq:'Nirvana Koh Lanta',info:['✓ Trajet 500 Rai réservé & payé (inclus dans le total 13 000 ฿)','25 déc : bateau 500 Rai 10h00 → Chiew Larn Pier ~11h15, puis van → Nopparat Thara Pier (Ao Nang, Krabi) ~14h30','⚠️ 500 Rai dessert le continent uniquement → dépose à Nopparat Thara Pier (Ao Nang), PAS sur Koh Lanta','Dernier tronçon Nopparat Thara → Nirvana : 🚤 speedboat privé Lanta GZ · 17 000 ฿ · dépose à l\'hôtel · ~1h30-2h','Pick-up 14h30 (2:30 PM) au Nopparat Thara Pier · 2+2 pax','✅ Acompte 10 000 ฿ versé · solde 7 000 ฿ le jour J (cash)','Lanta GZ · licence TAT 34/03351 · tél/WhatsApp +66 85 592 4778','Réf. 500 Rai 6325031288']},
     {key:'transfert-arr-kohyao',ic:'🚤',name:'Koh Lanta → Koh Yao Yai',desc:'🚤 Speedboat privé Lanta GZ · 29 déc · acompte versé',mailq:'Lanta GZ',tel:'+66855924778',telName:'Lanta GZ',info:['🚤 Speedboat PRIVÉ porte-à-porte via Lanta GZ · 29 déc','Nirvana → Saladan Pier → speedboat → Koh Yao Yai → van → Santhiya','Prix : 22 000 ฿ · 2+2 pax · ~1h30 de mer','✅ Acompte 10 000 ฿ versé · solde 12 000 ฿ le jour J (cash)','Lanta GZ · licence TAT 34/03351 · tél/WhatsApp +66 85 592 4778']},
-    {key:'transfert-kohyao',ic:'✈️',name:'Koh Yao Yai → aéroport Phuket',desc:'✓ Payé · 1er janv · van + speedboat Santhiya',mailq:'Santhiya transfer',info:['✓ Réservé & payé via Santhiya (10 000 ฿)','Santhiya Koh Yao Yai → aéroport de Phuket · 1er janv','Prise en charge au resort 15h00 (pour le vol TG218 · 19h25)','Speedboat ~20 min + van ~30 min','Point de rencontre : Ao Po Grand Marina','Réf. 200425950073'],local:[{n:'Détail du transfert',u:'docs/transfert-santhiya.html'}]}
+    {key:'transfert-kohyao',ic:'✈️',name:'Koh Yao Yai → aéroport Phuket',desc:'✓ Payé · 1er janv · speedboat partagé + navette Santhiya',mailq:'Santhiya transfer',info:['✓ Réservé & payé via Santhiya','🚤 Transfert PARTAGÉ (join speedboat) + navette → aéroport Phuket','Santhiya Koh Yao Yai → aéroport de Phuket · 1er janv','Prise en charge au resort 15h00 (pour le vol TG218 · 19h25)','Coût réel 4 025 ฿ · 10 000 ฿ déjà payés → 5 975 ฿ en AVOIR à dépenser au resort','⚠️ L\'avoir doit être utilisé pendant le séjour (non remboursable)','Réf. 200425950073'],local:[{n:'Détail du transfert',u:'docs/transfert-santhiya.html'}]}
   ]},
   {label:'Activités',ic:'🎟️',items:[
-    {key:'velo-bangkok',ic:'🚲',name:'Tour à vélo de Bangkok',desc:'18 déc · 13h–16h · Co van Kessel',mailq:'Co van Kessel',info:['Co van Kessel · 18 déc · 13h00–16h00','Réf. #6a90015400b6f','Présenter cette réf. (ou l\'e-ticket) au bureau à l\'arrivée','Ruelles, canaux & marchés cachés de Bangkok'],local:[{n:'E-ticket Co van Kessel',u:'docs/covankessel.html'}]},
+    {key:'velo-bangkok',ic:'🚲',name:'Tour à vélo de Bangkok',desc:'18 déc · 14h–17h · Co van Kessel',mailq:'Co van Kessel',info:['Co van Kessel · 18 déc · 14h00–17h00 (horaire mis à jour)','Arriver 15 min avant · RDV River City Bangkok (Si Phraya)','Réf. #6a90015400b6f','💳 Reste 140 ฿ à régler au bureau (cash ou CB)','Ruelles, canaux & marchés cachés de Bangkok'],local:[{n:'E-ticket Co van Kessel',u:'docs/covankessel.html'}]},
     {key:'guide-bangkok',ic:'🧭',name:'Visite guidée de Bangkok',desc:'19 déc · 9h · guide Kunrawee',mailq:'from:guidekunrawee@gmail.com',tel:'+66876591666',telName:'le guide Kunrawee',info:['Guide francophone — Kunrawee Sai (licence 1-025483)','RDV 9h00, prise en charge à l\'hôtel','Marchés flottants de Thonburi + balade en bateau privé','~6 500 ฿ pour 4 · à régler en cash sur place'],drive:[{n:'Programme guide 19 déc',u:'https://drive.google.com/file/d/1Bf7NzG_xUvEVOyX5eEqHpSCDNnj06EzE/view'},{n:'Photo du guide',u:'https://drive.google.com/file/d/1brVoB13RQs1-QmAwEV8N4rABn047xOma/view'},{n:'Carte pro du guide',u:'https://drive.google.com/file/d/1IbPCZWVvgXG_kRIgOXqtKkctGbY78fHe/view'}]},
     {key:'elephants',ic:'🐘',name:'Elephant Rescue Park',desc:'Chiang Mai · 22 déc (matin)',mailq:'Elephant Rescue Park',info:['Elephant Rescue Park · Chiang Mai','Programme A — Serene Boutique Elephant Care','22 déc (matin)','💵 Paiement en CASH au guide le jour même','Tarif : 4 500 ฿/adulte · 3 800 ฿/enfant','Total famille (2 ad. + 2 enf.) = 16 600 ฿','Formulaire à compléter avant la visite'],local:[{n:'Infos Elephant Park',u:'docs/elephant.html'}]},
     {key:'excursion-lanta',ic:'⚡',name:'Excursion Koh Rok & Koh Haa',desc:'27 déc · speedboat privé · Lanta GZ',mailq:'Lanta GZ',tel:'+66855924778',telName:'Lanta GZ Tour & Travel',info:['✓ Réservé & payé · speedboat PRIVÉ','Koh Rok & Koh Haa · 27 déc','Pick-up 08h00 à la réception du Nirvana','4 personnes · Lanta GZ Tour & Travel (licence 34/03351)','⚠️ Frais parc national ~400฿/pers en plus (non inclus)','Tél / WhatsApp +66 85 592 4778'],local:[{n:'Reçu Lanta GZ',u:'docs/excursion-lanta.html'}],web:'https://www.lantagztourtravel.com',webLabel:'Site Lanta GZ'}
@@ -1003,7 +1003,7 @@ const PAY_PAID=[
   {n:'Hôtel Nirvana (Koh Lanta)',sub:'118 900 ฿ net · 4 nuits (villa 2 ch. front de mer · piscine + jacuzzi)',eur:3129},
   {n:'Hôtel Santhiya (Koh Yao Yai)',sub:'71 400 ฿ · 3 nuits',eur:1879},
   {n:'Transferts 500 Rai (arrivée + van)',sub:'13 000 ฿',eur:342},
-  {n:'Transfert Santhiya → Phuket',sub:'10 000 ฿ · 1er janv',eur:263},
+  {n:'Transfert Santhiya → Phuket',sub:'10 000 ฿ payé · partagé · 5 975 ฿ en avoir resort',eur:263},
   {n:'Excursion Koh Rok & Haa (Lanta GZ)',sub:'19 000 ฿ · 27 déc',eur:500},
   {n:'Tour à vélo Co van Kessel',sub:'4 370 ฿ · 18 déc',eur:115},
   {n:'Acompte transferts Lanta GZ',sub:'20 000 ฿ · arrivée + départ speedboat',eur:526}
@@ -1372,7 +1372,7 @@ function renderResaGroups(){
   document.getElementById('resa-count').textContent=withDoc+' / '+total+' réservations avec document';
 }
 /* ===================== VISIONNEUSE DE DOCUMENT (dans l'app) ===================== */
-const APP_V='67'; /* bump à chaque changement de contenu des docs/ */
+const APP_V='68'; /* bump à chaque changement de contenu des docs/ */
 function openDoc(url,title){
   document.getElementById('doc-title').textContent=title||'Document';
   document.getElementById('doc-frame').src=url+(url.indexOf('?')<0?('?v='+APP_V):'');

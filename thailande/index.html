@@ -706,6 +706,25 @@
   </div>
 
   <div class="section" style="padding:16px 16px 0">
+    <div class="section-hdr">🗺️ Mini-guides des villes</div>
+    <div class="card spa-card" onclick="openDoc('docs/guide-bangkok.html','Guide Bangkok')" style="border-left:4px solid #c1440e">
+      <div class="card-icon" style="background:#fbeee4">🏙️</div>
+      <div class="card-body"><div class="card-name">Bangkok</div><div class="card-meta">18 → 20 déc · plan jour par jour, temples, khlongs</div></div>
+      <div class="tag" style="background:#fbeee4;color:#c1440e">Guide</div>
+    </div>
+    <div class="card spa-card" onclick="openDoc('docs/guide-chiangmai.html','Guide Chiang Mai')" style="border-left:4px solid #2e7d5b">
+      <div class="card-icon" style="background:#e7f2ec">⛰️</div>
+      <div class="card-body"><div class="card-name">Chiang Mai</div><div class="card-meta">21 → 23 déc · vieille ville, éléphants, Khao Soi</div></div>
+      <div class="tag green">Guide</div>
+    </div>
+    <div class="card spa-card" onclick="openDoc('docs/guide-kohlanta.html','Guide Koh Lanta')" style="border-left:4px solid #0e7c86">
+      <div class="card-icon" style="background:#e3f2f1">🏝️</div>
+      <div class="card-body"><div class="card-name">Koh Lanta</div><div class="card-meta">25 → 29 déc · plages, snorkeling, couchers de soleil</div></div>
+      <div class="tag" style="background:#e3f2f1;color:#0e7c86">Guide</div>
+    </div>
+  </div>
+
+  <div class="section" style="padding:16px 16px 0">
     <div class="section-hdr">🗣️ Phrases utiles</div>
     <div style="font-size:.7rem;color:var(--muted);margin:-4px 2px 10px">Touche 🔊 pour écouter la prononciation · ajoute « ครับ <i>kráp</i> » (homme) / « ค่ะ <i>kâ</i> » (femme) pour être poli.</div>
     <div id="phrases-list"></div>
@@ -730,7 +749,7 @@
   <div style="padding:16px 16px 0"><button class="assur-edit" style="margin:0" onclick="relock()">🔒 Verrouiller l'app</button></div>
 
   <div class="disclaimer">Les informations ci-dessus (visa, taux de change, prises) sont données à titre indicatif et peuvent changer — pense à les <b>vérifier avant le départ</b> (Affaires étrangères Belgique · diplomatie.belgium.be / consulat de Thaïlande).</div>
-  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v72</b> · mise à jour auto</div>
+  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v73</b> · mise à jour auto</div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -1379,7 +1398,7 @@ function renderResaGroups(){
   document.getElementById('resa-count').textContent=withDoc+' / '+total+' réservations avec document';
 }
 /* ===================== VISIONNEUSE DE DOCUMENT (dans l'app) ===================== */
-const APP_V='72'; /* bump à chaque changement de contenu des docs/ */
+const APP_V='73'; /* bump à chaque changement de contenu des docs/ */
 function openDoc(url,title){
   document.getElementById('doc-title').textContent=title||'Document';
   document.getElementById('doc-frame').src=url+(url.indexOf('?')<0?('?v='+APP_V):'');

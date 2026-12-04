@@ -730,7 +730,7 @@
   <div style="padding:16px 16px 0"><button class="assur-edit" style="margin:0" onclick="relock()">🔒 Verrouiller l'app</button></div>
 
   <div class="disclaimer">Les informations ci-dessus (visa, taux de change, prises) sont données à titre indicatif et peuvent changer — pense à les <b>vérifier avant le départ</b> (Affaires étrangères Belgique · diplomatie.belgium.be / consulat de Thaïlande).</div>
-  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v70</b> · mise à jour auto</div>
+  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v71</b> · mise à jour auto</div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -916,7 +916,7 @@ const PLAN=[
     ]},
     {n:12,name:'Vers Koh Yao Yai',vibe:'⛵',date:'Mar 29 déc',items:[
       {time:'Matin',dot:'free',ic:'🏊',t:'Dernière baignade à Koh Lanta',sub:''},
-      {time:'',dot:'boat',ic:'⛵',t:'Transfert vers Koh Yao Yai',sub:'⏳ Koh Lanta → Santhiya · à organiser (pas encore réservé)',resa:'transfert-arr-kohyao',rl:'Transfert Koh Lanta → Koh Yao Yai'}
+      {time:'',dot:'boat',ic:'⛵',t:'Transfert vers Koh Yao Yai',sub:'✓ Speedboat privé Lanta GZ · Koh Lanta → Santhiya · 22 000 ฿',resa:'transfert-arr-kohyao',rl:'Transfert Koh Lanta → Koh Yao Yai'}
     ]}
   ]},
   {step:'Koh Yao Yai', days:[
@@ -926,7 +926,7 @@ const PLAN=[
     ]},
     {n:14,name:'Réveillon du Nouvel An',vibe:'🎆',date:'Mer 30 → Jeu 31 déc',items:[
       {time:'Journée',dot:'free',ic:'🤿',t:'Plage, snorkeling, kayak',sub:'Au rythme des envies'},
-      {time:'31 déc',dot:'food',ic:'🎆',t:'Réveillon du Nouvel An',sub:'Bonne année en famille ! ✨'}
+      {time:'31 déc',dot:'food',ic:'🎆',t:'Dîner de Gala du Nouvel An — Santhiya',sub:'✓ Payé 12 000 ฿ · dîner festif, animations & feu d\'artifice ✨'}
     ]},
     {n:15,name:'Nouvel An & retour',vibe:'🏠',date:'Ven 1 janv',items:[
       {time:'15h',dot:'boat',ic:'✈️',t:'Transfert Koh Yao Yai → aéroport Phuket',sub:'✓ Payé · speedboat partagé + navette · prise en charge 15h (vol TG218 19h25)',resa:'transfert-kohyao',rl:'Transfert Koh Yao Yai → aéroport Phuket'},
@@ -969,6 +969,12 @@ const RESA=[
   {label:'Documents',ic:'🪪',items:[
     {key:'passeports',ic:'🛂',name:'Passeports',desc:'Scans de la famille'},
     {key:'assurance-doc',ic:'🛡️',name:'Assurance Allianz',desc:'Attestation voyage',mailq:'Allianz travel insurance'}
+  ]},
+  {label:'Transferts à prévoir (taxis)',ic:'🚕',items:[
+    {key:'taxi-bkk-arr',ic:'🚕',name:'Aéroport Bangkok → Sivatel',desc:'18 déc · arrivée 06h10',info:['Taxi public (niveau 1 de Suvarnabhumi) ou Grab','~400–500 ฿ · ~45 min jusqu\'à l\'hôtel','Non réservé — à prendre sur place']},
+    {key:'taxi-bkk-gare',ic:'🚕',name:'Sivatel → gare Krung Thep Aphiwat',desc:'20 déc · train 18h40',info:['Taxi / Grab · ~30–45 min selon trafic','Partir ~2h avant le train (vers 16h30)','Gare Krung Thep Aphiwat (Bang Sue)']},
+    {key:'taxi-cnx-arr',ic:'🚕',name:'Gare Chiang Mai → Pingviman',desc:'21 déc · arrivée 07h15',info:['Taxi / songthaew rouge · ~150 ฿ · ~15 min','Pingviman est dans la vieille ville']},
+    {key:'taxi-cnx-dep',ic:'🚕',name:'Pingviman → aéroport Chiang Mai (CNX)',desc:'⚠️ 23 déc TÔT · vol 08h10',info:['Départ hôtel ~6h15 (vol AirAsia FD5420 à 08h10)','~15–20 min jusqu\'à l\'aéroport CNX','👉 À réserver via la réception du Pingviman la veille','Penser à demander un petit-déj to-go']}
   ]}
 ];
 function findResaItem(key){for(const g of RESA)for(const it of g.items)if(it.key===key)return it;return null;}
@@ -1002,6 +1008,7 @@ const PAY_PAID=[
   {n:'Hôtel 500 Rai (villa, Khao Sok)',sub:'57 000 ฿ · 2 nuits',eur:1503},
   {n:'Hôtel Nirvana (Koh Lanta)',sub:'118 900 ฿ net · 4 nuits (villa 2 ch. front de mer · piscine + jacuzzi)',eur:3129},
   {n:'Hôtel Santhiya (Koh Yao Yai)',sub:'71 400 ฿ · 3 nuits',eur:1879},
+  {n:'Dîner de Gala Nouvel An (Santhiya)',sub:'31 déc · 12 000 ฿ · 4 pers · payé par carte',eur:316},
   {n:'Transferts 500 Rai (arrivée + van)',sub:'13 000 ฿',eur:342},
   {n:'Transfert Santhiya → Phuket',sub:'10 000 ฿ payé · partagé · 5 975 ฿ en avoir resort',eur:263},
   {n:'Excursion Koh Rok & Haa (Lanta GZ)',sub:'19 000 ฿ · 27 déc',eur:500},
@@ -1372,7 +1379,7 @@ function renderResaGroups(){
   document.getElementById('resa-count').textContent=withDoc+' / '+total+' réservations avec document';
 }
 /* ===================== VISIONNEUSE DE DOCUMENT (dans l'app) ===================== */
-const APP_V='70'; /* bump à chaque changement de contenu des docs/ */
+const APP_V='71'; /* bump à chaque changement de contenu des docs/ */
 function openDoc(url,title){
   document.getElementById('doc-title').textContent=title||'Document';
   document.getElementById('doc-frame').src=url+(url.indexOf('?')<0?('?v='+APP_V):'');

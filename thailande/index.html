@@ -759,7 +759,7 @@
   <div style="padding:16px 16px 0"><button class="assur-edit" style="margin:0" onclick="relock()">🔒 Verrouiller l'app</button></div>
 
   <div class="disclaimer">Les informations ci-dessus (visa, taux de change, prises) sont données à titre indicatif et peuvent changer — pense à les <b>vérifier avant le départ</b> (Affaires étrangères Belgique · diplomatie.belgium.be / consulat de Thaïlande).</div>
-  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v74</b> · mise à jour auto</div>
+  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v75</b> · mise à jour auto</div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -912,7 +912,7 @@ const PLAN=[
       {time:'18h',dot:'food',ic:'🌙',t:'Marché de nuit',sub:'Artisanat & cuisine du nord'}
     ]},
     {n:5,name:'Journée éléphants',vibe:'🐘',date:'Mar 22 déc',items:[
-      {time:'Matin',dot:'activity',ic:'🐘',t:'Elephant Rescue Park',sub:'Programme A · tour privé du matin · sanctuaire éthique',resa:'elephants',rl:'Elephant Rescue Park',waze:'18.9218,98.8493'},
+      {time:'6h30',dot:'activity',ic:'🐘',t:'Elephant Rescue Park',sub:'Prise en charge 6h30 au lobby · tour privé 06h30-12h30 · ~1h-1h30 de route',resa:'elephants',rl:'Elephant Rescue Park',waze:'18.9218,98.8493'},
       {time:'Aprem',dot:'temple',ic:'⛰️',t:'Doi Suthep (option)',sub:'Temple perché · vue sur la ville',waze:'18.8047,98.9217'}
     ]},
     {n:6,name:'Envol vers le sud',vibe:'✈️',date:'Mer 23 déc',items:[
@@ -992,7 +992,7 @@ const RESA=[
   {label:'Activités',ic:'🎟️',items:[
     {key:'velo-bangkok',ic:'🚲',name:'Tour à vélo de Bangkok',desc:'18 déc · 14h–17h · Co van Kessel',mailq:'Co van Kessel',info:['Co van Kessel · 18 déc · 14h00–17h00 (horaire mis à jour)','Arriver 15 min avant · RDV River City Bangkok (Si Phraya)','Réf. #6a90015400b6f','💳 Reste 140 ฿ à régler au bureau (cash ou CB)','Ruelles, canaux & marchés cachés de Bangkok'],local:[{n:'E-ticket Co van Kessel',u:'docs/covankessel.html'}]},
     {key:'guide-bangkok',ic:'🧭',name:'Visite guidée de Bangkok',desc:'19 déc · 9h · guide Kunrawee',mailq:'from:guidekunrawee@gmail.com',tel:'+66876591666',telName:'le guide Kunrawee',info:['Guide francophone — Kunrawee Sai (licence 1-025483)','RDV 9h00, prise en charge à l\'hôtel','Marchés flottants de Thonburi + balade en bateau privé','~6 500 ฿ pour 4 · à régler en cash sur place'],drive:[{n:'Programme guide 19 déc',u:'https://drive.google.com/file/d/1Bf7NzG_xUvEVOyX5eEqHpSCDNnj06EzE/view'},{n:'Photo du guide',u:'https://drive.google.com/file/d/1brVoB13RQs1-QmAwEV8N4rABn047xOma/view'},{n:'Carte pro du guide',u:'https://drive.google.com/file/d/1IbPCZWVvgXG_kRIgOXqtKkctGbY78fHe/view'}]},
-    {key:'elephants',ic:'🐘',name:'Elephant Rescue Park',desc:'Chiang Mai · 22 déc (matin)',mailq:'Elephant Rescue Park',info:['Elephant Rescue Park · Chiang Mai','Programme A — Serene Boutique Elephant Care','22 déc (matin)','💵 Paiement en CASH au guide le jour même','Tarif : 4 500 ฿/adulte · 3 800 ฿/enfant','Total famille (2 ad. + 2 enf.) = 16 600 ฿','Formulaire à compléter avant la visite'],local:[{n:'Infos Elephant Park',u:'docs/elephant.html'}]},
+    {key:'elephants',ic:'🐘',name:'Elephant Rescue Park',desc:'Chiang Mai · 22 déc (matin)',mailq:'Elephant Rescue Park',info:['Elephant Rescue Park · Chiang Mai','Programme A — Serene Boutique Elephant Care · 22 déc','🚐 Prise en charge 6h30 au lobby du Pingviman · tour 06h30-12h30','~1h-1h30 de route (nord de Chiang Mai) · A/R inclus','💵 Paiement en CASH au guide le jour même (CB +4%)','Tarif : 4 500 ฿/adulte · 3 800 ฿/enfant (Vic 12 = tarif adulte)','Total famille (3 ad. + 1 enf.) = 17 300 ฿','À apporter : serviette, anti-moustique, crème, chaussettes, rechange'],local:[{n:'Infos Elephant Park',u:'docs/elephant.html'}]},
     {key:'excursion-lanta',ic:'⚡',name:'Excursion Koh Rok & Koh Haa',desc:'27 déc · speedboat privé · Lanta GZ',mailq:'Lanta GZ',tel:'+66855924778',telName:'Lanta GZ Tour & Travel',info:['✓ Réservé & payé · speedboat PRIVÉ','Koh Rok & Koh Haa · 27 déc','Pick-up 08h00 à la réception du Nirvana','4 personnes · Lanta GZ Tour & Travel (licence 34/03351)','⚠️ Frais parc national ~400฿/pers en plus (non inclus)','Tél / WhatsApp +66 85 592 4778'],local:[{n:'Reçu Lanta GZ',u:'docs/excursion-lanta.html'}],web:'https://www.lantagztourtravel.com',webLabel:'Site Lanta GZ'}
   ]},
   {label:'Documents',ic:'🪪',items:[
@@ -1013,7 +1013,7 @@ const PAY={
   'train-cnx':{s:'ok'},
   'hotel-bkk':{s:'ok'},'hotel-cnx':{s:'hotel',t:'11 965 ฿'},'hotel-khaosok':{s:'ok'},'hotel-lanta':{s:'ok'},'hotel-kohyao':{s:'ok'},
   'transfert-khaosok':{s:'ok'},'transfert-lanta':{s:'ok'},'transfert-arr-kohyao':{s:'due',t:'acompte 20 000 ฿ versé · solde 19 000 ฿ (2 trajets)'},'transfert-kohyao':{s:'ok'},
-  'velo-bangkok':{s:'ok'},'guide-bangkok':{s:'onsite',t:'~6 500 ฿ cash'},'elephants':{s:'onsite',t:'16 600 ฿ cash (le jour J)'},'excursion-lanta':{s:'ok',t:'+ parc ~400฿/pers'}
+  'velo-bangkok':{s:'ok'},'guide-bangkok':{s:'onsite',t:'~6 500 ฿ cash'},'elephants':{s:'onsite',t:'17 300 ฿ cash (le jour J)'},'excursion-lanta':{s:'ok',t:'+ parc ~400฿/pers'}
 };
 const PAY_META={ok:{t:'Payé',c:'#1f7a45',b:'#e6f2ea',i:'✓'},hotel:{t:'À régler à l\'hôtel',c:'#a05c00',b:'#fbeede',i:'🏨'},onsite:{t:'Sur place',c:'#a05c00',b:'#fbeede',i:'💵'},due:{t:'À payer',c:'#b23b3b',b:'#fbe5e3',i:'⏳'},check:{t:'À vérifier',c:'#7a6a4a',b:'#efe7d8',i:'？'}};
 function payPill(key){const p=PAY[key];if(!p)return'';const m=PAY_META[p.s];return'<span class="pay-pill" style="background:'+m.b+';color:'+m.c+'">'+m.i+' '+m.t+(p.t?(' · '+p.t):'')+'</span>';}
@@ -1022,9 +1022,9 @@ function payPill(key){const p=PAY[key];if(!p)return'';const m=PAY_META[p.s];retu
 const PAY_ONSITE=[
   {n:'Hôtel Pingviman (Chiang Mai)',sub:'À régler à l\'hôtel · 21-23 déc',thb:11965},
   {n:'Guide Bangkok (journée privée)',sub:'Cash · 19 déc',thb:6500},
-  {n:'Elephant Rescue Park',sub:'Cash au guide · 22 déc',thb:16600},
+  {n:'Elephant Rescue Park',sub:'Cash au guide · 22 déc · 3 ad. + 1 enf.',thb:17300},
   {n:'Transferts Lanta GZ — solde (arrivée + départ)',sub:'7 000 ฿ (25 déc) + 12 000 ฿ (29 déc) · acompte 20 000 ฿ déjà versé',thb:19000},
-  {n:'Frais parc national — 500 Rai',sub:'~300 ฿/pers · 23 déc',thb:1200},
+  {n:'Frais parc national — 500 Rai',sub:'340 ฿/ad + 170 ฿/enf · 23 déc',thb:1020},
   {n:'Frais parc national — Koh Rok & Haa',sub:'~400 ฿/pers · 27 déc',thb:1600}
 ];
 const PAY_DEPOSIT=[{n:'Caution 500 Rai',sub:'Cash · remboursable au départ',thb:2000}];
@@ -1408,7 +1408,7 @@ function renderResaGroups(){
   document.getElementById('resa-count').textContent=withDoc+' / '+total+' réservations avec document';
 }
 /* ===================== VISIONNEUSE DE DOCUMENT (dans l'app) ===================== */
-const APP_V='74'; /* bump à chaque changement de contenu des docs/ */
+const APP_V='75'; /* bump à chaque changement de contenu des docs/ */
 function openDoc(url,title){
   document.getElementById('doc-title').textContent=title||'Document';
   document.getElementById('doc-frame').src=url+(url.indexOf('?')<0?('?v='+APP_V):'');

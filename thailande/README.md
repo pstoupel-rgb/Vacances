@@ -10,6 +10,7 @@ Un seul fichier (`index.html`), aucun compte, aucune donnée envoyée sur intern
 - **📍 Carte** — tous les lieux du séjour épinglés (Leaflet / OpenStreetMap).
 - **🎫 Résa** — le **coffre à réservations** : attache tes vrais billets d'avion, confirmations d'hôtel,
   transferts, activités et documents (PDF ou photo). Tout est stocké **localement, hors-ligne**.
+- **🧠 Prompt master** (accueil) — génère un prompt complet du voyage (famille, dates, planning, résas) à coller dans Claude / ChatGPT, avec ta question.
 - **ℹ️ Infos** — visa, monnaie, décalage, prises, numéros d'urgence, carte d'assurance.
 
 ## Personnaliser

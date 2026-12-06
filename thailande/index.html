@@ -284,6 +284,13 @@
   .modal-btns button{flex:1;padding:12px;border-radius:12px;font-family:inherit;font-weight:700;font-size:.9rem;border:none;cursor:pointer;}
   .mb-save{background:var(--brown);color:#fff;}
   .mb-cancel{background:var(--bg2);color:var(--muted);}
+  #pm-modal .modal-box{max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+  #pm-modal textarea{width:100%;border:1.5px solid var(--border);border-radius:11px;padding:11px 13px;font-family:inherit;font-size:.84rem;color:var(--text);background:var(--bg);outline:none;resize:vertical;-webkit-user-select:text;user-select:text;}
+  #pm-modal textarea:focus{border-color:var(--caramel);}
+  #pm-out{min-height:180px;font-family:ui-monospace,Menlo,monospace!important;font-size:.7rem!important;line-height:1.45;}
+  .pm-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;}
+  .pm-chip{border:1px solid var(--border);background:var(--bg2);color:var(--brown);border-radius:99px;padding:6px 10px;font-size:.72rem;font-weight:600;font-family:inherit;cursor:pointer;}
+  .pm-open{display:flex;align-items:center;justify-content:center;gap:7px;background:#d97757;color:#fff;border-radius:11px;padding:12px;font-weight:700;text-decoration:none;font-size:.88rem;margin-top:10px;}
   .mb-danger{background:none;color:#c0392b;border:none;font-size:.8rem;text-decoration:underline;cursor:pointer;font-family:inherit;margin-top:12px;width:100%;padding:4px;}
   #resa-view .resa-detail{background:var(--bg2);border-radius:11px;padding:11px 14px;font-size:.82rem;color:var(--text);line-height:1.5;margin-bottom:10px;}
   #resa-view .mailbtn{display:flex;align-items:center;justify-content:center;gap:7px;background:#c0392b;color:#fff;border-radius:11px;padding:13px 15px;font-weight:700;text-decoration:none;font-size:.9rem;margin-bottom:10px;}
@@ -375,6 +382,11 @@
       <div class="card-body"><div class="card-name">Nos réservations</div><div class="card-meta" id="resa-count">Vols, hôtels, transferts & activités</div></div>
       <div class="tag">Ouvrir</div>
     </div>
+    <div class="card" onclick="openPromptMaster()">
+      <div class="card-icon">🧠</div>
+      <div class="card-body"><div class="card-name">Prompt master</div><div class="card-meta">Tout le voyage en un prompt à coller dans Claude / ChatGPT</div></div>
+      <div class="tag jade">Générer</div>
+    </div>
     <div class="card" onclick="showPage('infos',document.getElementById('nav-infos'))">
       <div class="card-icon">ℹ️</div>
       <div class="card-body"><div class="card-name">Infos pratiques</div><div class="card-meta">Visa, monnaie, décalage, urgences…</div></div>
@@ -441,7 +453,7 @@
   <div style="padding:16px 16px 0"><button class="assur-edit" style="margin:0" onclick="relock()">🔒 Verrouiller l'app</button></div>
 
   <div class="disclaimer">Les informations ci-dessus (visa, taux de change, prises) sont données à titre indicatif et peuvent changer — pense à les <b>vérifier avant le départ</b> (Affaires étrangères Belgique · diplomatie.belgium.be / consulat de Thaïlande).</div>
-  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v16</b> · mise à jour auto</div>
+  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v17</b> · mise à jour auto</div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -450,6 +462,20 @@
     <div class="modal-title" id="resa-modal-title">📄 Réservation</div>
     <div id="resa-view"></div>
     <div class="modal-btns"><button class="mb-cancel" onclick="closeModal('resa-modal')">Fermer</button></div>
+  </div>
+</div>
+
+<div class="modal" id="pm-modal" onclick="if(event.target===this)closeModal('pm-modal')">
+  <div class="modal-box">
+    <div class="modal-title">🧠 Prompt master</div>
+    <div style="font-size:.78rem;color:var(--muted);line-height:1.4">Le contexte complet du voyage (famille, dates, planning jour par jour, réservations) est prêt. Ajoute ta question, copie, colle dans ton assistant IA.</div>
+    <label>Ta question (optionnel)</label>
+    <textarea id="pm-q" rows="2" placeholder="ex. Que faire à Koh Lanta s'il pleut ?" oninput="buildPromptMaster()"></textarea>
+    <div class="pm-chips" id="pm-chips"></div>
+    <label>Prompt généré</label>
+    <textarea id="pm-out" rows="9" readonly></textarea>
+    <div class="modal-btns"><button class="mb-cancel" onclick="closeModal('pm-modal')">Fermer</button><button class="mb-save" onclick="copyPromptMaster()">📋 Copier</button></div>
+    <a class="pm-open" href="https://claude.ai/new" target="_blank" rel="noopener" onclick="copyPromptMaster()">✨ Copier & ouvrir Claude</a>
   </div>
 </div>
 
@@ -915,6 +941,59 @@ function fallbackCopy(x){try{const ta=document.createElement('textarea');ta.valu
 function copySearch(term){
   const ok=()=>toast('🔎 « '+term+' » copié — colle-le dans la recherche Gmail');
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(term).then(ok).catch(()=>{fallbackCopy(term);ok();});}else{fallbackCopy(term);ok();}}catch(e){fallbackCopy(term);ok();}
+}
+/* ===================== PROMPT MASTER ===================== */
+const PM_IDEAS=[
+  'Fais-moi une checklist valise pour 4 (climat chaud, temples, plage)',
+  'Que faire avec des enfants s\'il pleut à chaque étape ?',
+  'Vérifie mon planning : trous, transferts serrés, risques',
+  'Donne-moi 5 restaurants familiaux par étape',
+  'Résume le programme de demain en 5 lignes'
+];
+function pmPlain(s){return (s||'').replace(/<[^>]*>/g,'').trim();}
+function promptMasterText(){
+  const fam=FAM.map(m=>m.name).join(', ');
+  const ph=tripPhase();
+  const when=ph==='before'?('Départ dans '+daysToStart()+' jour(s)'):ph==='during'?('Nous sommes EN VOYAGE aujourd\'hui ('+fmtDate(todayISO())+')'):'Voyage terminé';
+  let t='Tu es mon assistant de voyage expert de la Thaïlande, pour un voyage en famille.\n'
+   +'Réponds en français, de façon concrète, adaptée à une famille avec enfants, et signale clairement ce qui doit être vérifié ou réservé.\n\n'
+   +'## Contexte\n'
+   +'- Voyageurs : famille de 4 ('+fam+'), au départ de Bruxelles (Belgique)\n'
+   +'- Dates : du '+fmtDate(DATES.start)+' au '+fmtDate(DATES.end)+' (Noël & Nouvel An)\n'
+   +'- Aujourd\'hui : '+fmtDate(todayISO())+' · '+when+'\n'
+   +'- Assurance : '+(ASSUR.comp||'—')+(ASSUR.tel?' · assistance '+ASSUR.tel:'')+'\n\n'
+   +'## Itinéraire jour par jour\n';
+  PLAN.forEach((st,i)=>{
+    t+='\n### Étape '+(i+1)+' — '+st.step+'\n';
+    st.days.forEach(d=>{
+      t+='- J'+d.n+' · '+d.date+' · '+d.name+(isDayToday(d.n)?'  ← AUJOURD\'HUI':'')+'\n';
+      d.items.forEach(it=>{t+='    · '+(it.time?it.time+' — ':'')+pmPlain(it.t)+(it.sub?' ('+pmPlain(it.sub)+')':'')+'\n';});
+    });
+  });
+  t+='\n## Réservations\n';
+  RESA.forEach(g=>{
+    t+='\n'+g.label+' :\n';
+    g.items.forEach(it=>{
+      const n=fileIdsFor(it.key).length;
+      t+='- '+it.name+' — '+it.desc+(n?' [justificatif attaché]':'')+'\n';
+      if(it.info)it.info.forEach(x=>{t+='    · '+x+'\n';});
+    });
+  });
+  const q=(document.getElementById('pm-q')||{}).value;
+  t+='\n## Ma demande\n'+((q&&q.trim())?q.trim():'Analyse ce voyage et dis-moi les 5 points auxquels je dois penser en priorité maintenant.')+'\n';
+  return t;
+}
+function buildPromptMaster(){document.getElementById('pm-out').value=promptMasterText();}
+function openPromptMaster(){
+  document.getElementById('pm-chips').innerHTML=PM_IDEAS.map((x,i)=>'<button class="pm-chip" onclick="pickPmIdea('+i+')">'+escH(x)+'</button>').join('');
+  buildPromptMaster();
+  document.getElementById('pm-modal').classList.add('open');
+}
+function pickPmIdea(i){document.getElementById('pm-q').value=PM_IDEAS[i];buildPromptMaster();}
+function copyPromptMaster(){
+  const x=promptMasterText();document.getElementById('pm-out').value=x;
+  const ok=()=>toast('🧠 Prompt master copié — colle-le dans ton assistant IA');
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(x).then(ok).catch(()=>{fallbackCopy(x);ok();});}else{fallbackCopy(x);ok();}}catch(e){fallbackCopy(x);ok();}
 }
 async function openResa(key,label){
   const modal=document.getElementById('resa-modal');

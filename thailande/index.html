@@ -746,6 +746,11 @@
       <div class="card-body"><div class="card-name">Koh Lanta</div><div class="card-meta">25 → 29 déc · plages, snorkeling, couchers de soleil</div></div>
       <div class="tag" style="background:#e3f2f1;color:#0e7c86">Guide</div>
     </div>
+    <div class="card spa-card" onclick="openDoc('docs/parc-mukolanta.html','Parc National Mu Ko Lanta')" style="border-left:4px solid #0e7c86">
+      <div class="card-icon" style="background:#e3f2f1">🥾</div>
+      <div class="card-body"><div class="card-name">Parc national + Old Town</div><div class="card-meta">Koh Lanta · le 28 au matin · phare, singes, sentier + vieux village</div></div>
+      <div class="tag" style="background:#e3f2f1;color:#0e7c86">Fiche</div>
+    </div>
     <div class="card spa-card" onclick="openDoc('docs/guide-kohyaoyai.html','Guide Koh Yao Yai')" style="border-left:4px solid #7a5cae">
       <div class="card-icon" style="background:#efe9f6">🎆</div>
       <div class="card-body"><div class="card-name">Koh Yao Yai</div><div class="card-meta">29 déc → 1 janv · Nouvel An, spa, piscines</div></div>
@@ -789,7 +794,7 @@
   <div style="padding:16px 16px 0"><button class="assur-edit" style="margin:0" onclick="relock()">🔒 Verrouiller l'app</button></div>
 
   <div class="disclaimer">Les informations ci-dessus (visa, taux de change, prises) sont données à titre indicatif et peuvent changer — pense à les <b>vérifier avant le départ</b> (Affaires étrangères Belgique · diplomatie.belgium.be / consulat de Thaïlande).</div>
-  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v88</b> · mise à jour auto</div>
+  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v89</b> · mise à jour auto</div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -1445,7 +1450,7 @@ function renderResaGroups(){
   document.getElementById('resa-count').textContent=withDoc+' / '+total+' réservations avec document';
 }
 /* ===================== VISIONNEUSE DE DOCUMENT (dans l'app) ===================== */
-const APP_V='88'; /* bump à chaque changement de contenu des docs/ */
+const APP_V='89'; /* bump à chaque changement de contenu des docs/ */
 function openDoc(url,title){
   document.getElementById('doc-title').textContent=title||'Document';
   document.getElementById('doc-frame').src=url+(url.indexOf('?')<0?('?v='+APP_V):'');

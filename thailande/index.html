@@ -759,7 +759,7 @@
   <div style="padding:16px 16px 0"><button class="assur-edit" style="margin:0" onclick="relock()">🔒 Verrouiller l'app</button></div>
 
   <div class="disclaimer">Les informations ci-dessus (visa, taux de change, prises) sont données à titre indicatif et peuvent changer — pense à les <b>vérifier avant le départ</b> (Affaires étrangères Belgique · diplomatie.belgium.be / consulat de Thaïlande).</div>
-  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v78</b> · mise à jour auto</div>
+  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v79</b> · mise à jour auto</div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -984,6 +984,8 @@ const RESA=[
     {key:'hotel-kohyao',ic:'🏖️',name:'Santhiya Koh Yao Yai',desc:'29 déc → 1er janv · Nouvel An',stay:{place:'Koh Yao Yai',grp:'Koh Yao Yai',ci:'29 déc',co:'1 janv',nights:3,room:'Deluxe Sea View · 2 ch.'},mailq:'Santhiya Koh Yao Yai',info:['Santhiya Koh Yao Yai Resort & Spa','Check-in 29 déc · check-out 1er janv · Nouvel An','Famille 4 pers · 2 chambres','Réf. 900362810073','Transfert speedboat inclus (voir Transferts)'],local:[{n:'Confirmation Santhiya',u:'docs/santhiya-hotel.html'}],web:'https://www.santhiya.com',webLabel:'Site du resort'}
   ]},
   {label:'Transferts',ic:'🚐',items:[
+    {key:'taxi-bru-dep',ic:'🚕',name:'Taxi domicile → Brussels Airport',desc:'✓ Réservé · 17 déc · 09h45',mailq:'Taxi 2 Brussels',tel:'+3223186582',telName:'Taxi 2 Brussels',info:['✓ Taxi 2 Brussels · réservation B542698 · confirmée','17 déc · prise en charge 09h45','27 avenue du Pic Vert, Rhode-Saint-Genèse → Zaventem (BRU)','4 passagers · 47 €','Paiement : cash au chauffeur ou CB en ligne','Modif/annul : ID 442698 · mot de passe tota714','info@taxi2brussels.be · +32 2 318 65 82']},
+    {key:'taxi-bru-ret',ic:'🚕',name:'Brussels Airport → domicile',desc:'✓ Réservé · 2 janv · 07h30 (vol TG934)',mailq:'Taxi 2 Brussels',tel:'+3223186582',telName:'Taxi 2 Brussels',info:['✓ Taxi 2 Brussels · réservation B542699 · confirmée','2 janv · prise en charge 07h30 (vol TG934 arrivée 07h05)','🪧 Chauffeur au JAVA Café, hall des arrivées, face aux douanes','Zaventem (BRU) → 27 avenue du Pic Vert, Rhode-Saint-Genèse','4 passagers · 47 € · suivi du vol inclus','Modif/annul : ID 442699 · mot de passe mota210','info@taxi2brussels.be · +32 2 318 65 82']},
     {key:'transfert-khaosok',ic:'🚐',name:'Surat Thani → 500 Rai',desc:'✓ Réservé & payé · via le resort · 23 déc',mailq:'500 Rai Floating Resort',info:['✓ Réservé et payé via le resort 500 Rai (13 000 ฿)','Pickup aéroport Surat Thani 11h00 (van privé)','Ponton Ratchaprapha ~12h00 · joining boat 13h30','Bateau ~1h30 → arrivée resort ~15h00','23 déc · le resort reconfirme 7 jours avant','Lié à la réservation 500 Rai 6325031288'],local:[{n:'Détail du transfert',u:'docs/transfert-500rai.html'}]},
     {key:'transfert-lanta',ic:'🚐',name:'Khao Sok → Koh Lanta',desc:'✓ Payé · 500 Rai → Nopparat Thara · 25 déc',mailq:'Nirvana Koh Lanta',info:['✓ Trajet 500 Rai réservé & payé (inclus dans le total 13 000 ฿)','25 déc : bateau 500 Rai 10h00 → Chiew Larn Pier ~11h15, puis van → Nopparat Thara Pier (Ao Nang, Krabi) ~14h30','⚠️ 500 Rai dessert le continent uniquement → dépose à Nopparat Thara Pier (Ao Nang), PAS sur Koh Lanta','Dernier tronçon Nopparat Thara → Nirvana : 🚤 speedboat privé Lanta GZ · 17 000 ฿ · dépose à l\'hôtel · ~1h30-2h','Pick-up 14h30 (2:30 PM) au Nopparat Thara Pier · 2+2 pax','✅ Acompte 10 000 ฿ versé · solde 7 000 ฿ le jour J (cash)','Lanta GZ · licence TAT 34/03351 · tél/WhatsApp +66 85 592 4778','Réf. 500 Rai 6325031288']},
     {key:'transfert-arr-kohyao',ic:'🚤',name:'Koh Lanta → Koh Yao Yai',desc:'🚤 Speedboat privé Lanta GZ · 29 déc · acompte versé',mailq:'Lanta GZ',tel:'+66855924778',telName:'Lanta GZ',info:['🚤 Speedboat PRIVÉ porte-à-porte via Lanta GZ · 29 déc','Nirvana → Saladan Pier → speedboat → Koh Yao Yai → van → Santhiya','Prix : 22 000 ฿ · 2+2 pax · ~1h30 de mer','✅ Acompte 10 000 ฿ versé · solde 12 000 ฿ le jour J (cash)','Lanta GZ · licence TAT 34/03351 · tél/WhatsApp +66 85 592 4778']},
@@ -1013,6 +1015,7 @@ const PAY={
   'vol-aller':{s:'ok'},'vol-cnx-urt':{s:'ok'},'vol-hkt-bkk':{s:'ok'},'vol-retour':{s:'ok'},
   'train-cnx':{s:'ok'},
   'hotel-bkk':{s:'ok'},'hotel-cnx':{s:'hotel',t:'11 965 ฿'},'hotel-khaosok':{s:'ok'},'hotel-lanta':{s:'ok'},'hotel-kohyao':{s:'ok'},
+  'taxi-bru-dep':{s:'onsite',t:'47 € au chauffeur'},'taxi-bru-ret':{s:'onsite',t:'47 € au chauffeur'},
   'transfert-khaosok':{s:'ok'},'transfert-lanta':{s:'ok'},'transfert-arr-kohyao':{s:'due',t:'acompte 20 000 ฿ versé · solde 19 000 ฿ (2 trajets)'},'transfert-kohyao':{s:'ok'},
   'velo-bangkok':{s:'ok'},'guide-bangkok':{s:'onsite',t:'~6 500 ฿ cash'},'elephants':{s:'onsite',t:'17 300 ฿ cash (le jour J)'},'excursion-lanta':{s:'ok',t:'+ parc ~400฿/pers'}
 };
@@ -1409,7 +1412,7 @@ function renderResaGroups(){
   document.getElementById('resa-count').textContent=withDoc+' / '+total+' réservations avec document';
 }
 /* ===================== VISIONNEUSE DE DOCUMENT (dans l'app) ===================== */
-const APP_V='78'; /* bump à chaque changement de contenu des docs/ */
+const APP_V='79'; /* bump à chaque changement de contenu des docs/ */
 function openDoc(url,title){
   document.getElementById('doc-title').textContent=title||'Document';
   document.getElementById('doc-frame').src=url+(url.indexOf('?')<0?('?v='+APP_V):'');

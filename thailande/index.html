@@ -764,7 +764,7 @@
   <div style="padding:16px 16px 0"><button class="assur-edit" style="margin:0" onclick="relock()">🔒 Verrouiller l'app</button></div>
 
   <div class="disclaimer">Les informations ci-dessus (visa, taux de change, prises) sont données à titre indicatif et peuvent changer — pense à les <b>vérifier avant le départ</b> (Affaires étrangères Belgique · diplomatie.belgium.be / consulat de Thaïlande).</div>
-  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v84</b> · mise à jour auto</div>
+  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v85</b> · mise à jour auto</div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -1003,7 +1003,10 @@ const RESA=[
     {key:'excursion-lanta',ic:'⚡',name:'Excursion Koh Rok & Koh Haa',desc:'27 déc · speedboat privé · Lanta GZ',mailq:'Lanta GZ',tel:'+66855924778',telName:'Lanta GZ Tour & Travel',info:['✓ Réservé & payé · speedboat PRIVÉ','Koh Rok & Koh Haa · 27 déc','Pick-up 08h00 à la réception du Nirvana','4 personnes · Lanta GZ Tour & Travel (licence 34/03351)','⚠️ Frais parc national ~400฿/pers en plus (non inclus)','Tél / WhatsApp +66 85 592 4778'],local:[{n:'Reçu Lanta GZ',u:'docs/excursion-lanta.html'}],web:'https://www.lantagztourtravel.com',webLabel:'Site Lanta GZ'}
   ]},
   {label:'Documents',ic:'🪪',items:[
-    {key:'passeports',ic:'🛂',name:'Passeports',desc:'Scans de la famille'},
+    {key:'passeport-philippe',ic:'🛂',name:'Passeport — Philippe',desc:'Photo / scan'},
+    {key:'passeport-chloe',ic:'🛂',name:'Passeport — Chloé',desc:'Photo / scan'},
+    {key:'passeport-vic',ic:'🛂',name:'Passeport — Vic',desc:'Photo / scan'},
+    {key:'passeport-clea',ic:'🛂',name:'Passeport — Cléa',desc:'Photo / scan'},
     {key:'assurance-europ',ic:'🚑',name:'Assistance voyage — Europ Assistance (Redion)',desc:'Famille · rapatriement & assistance 24h/24',mailq:'Europ Assistance DAP EB Finance',tel:'+3225337575',telName:'l\'assistance Redion (ex-Europ Assistance)',info:['🆘 URGENCE 24h/24 (rapatriement, médical) : +32 2 533 75 75','Europ Assistance → devenue Redion (1er oct 2026) · contrat inchangé','N° de police 6000209778 · contrat CBFA 18','Couvre : Philippe, Chloé, Vic & Cléa','Période 26/12/2026 → 25/12/2027 (renouvellement annuel)','Souscrit via DAP Eurobrokers / EB Finance','Courtier : Sylvie Alvarez · +32 2 375 39 42 · réf. 2008692/00']},
     {key:'assurance-doc',ic:'🛡️',name:'Assurance Allianz (vol domestique)',desc:'Vol Phuket→Bangkok · 1er janv',mailq:'Allianz travel insurance'}
   ]},
@@ -1417,7 +1420,7 @@ function renderResaGroups(){
   document.getElementById('resa-count').textContent=withDoc+' / '+total+' réservations avec document';
 }
 /* ===================== VISIONNEUSE DE DOCUMENT (dans l'app) ===================== */
-const APP_V='84'; /* bump à chaque changement de contenu des docs/ */
+const APP_V='85'; /* bump à chaque changement de contenu des docs/ */
 function openDoc(url,title){
   document.getElementById('doc-title').textContent=title||'Document';
   document.getElementById('doc-frame').src=url+(url.indexOf('?')<0?('?v='+APP_V):'');
@@ -1491,7 +1494,7 @@ async function openResa(key,label){
     }
     body+='<button class="assur-edit" style="margin:6px 0 0" onclick="uploadResa(\''+key+'\',\''+esc(label)+'\')">➕ Ajouter un fichier</button>';
   }else{
-    body='<button class="assur-edit" style="margin:0" onclick="uploadResa(\''+key+'\',\''+esc(label)+'\')">📎 Attacher un ou plusieurs PDF (hors-ligne)</button>';
+    body='<button class="assur-edit" style="margin:0" onclick="uploadResa(\''+key+'\',\''+esc(label)+'\')">📎 Attacher des photos ou PDF (hors-ligne)</button>';
   }
   view.innerHTML=head+body;
 }
@@ -1570,7 +1573,7 @@ const IMPORT_RULES=[
   [['elephant'],'elephants'],
   [['europ','assistance','rapatriement','eurobrokers','redion'],'assurance-europ'],
   [['allianz','insurance','assurance'],'assurance-doc'],
-  [['passeport','passport'],'passeports'],
+  [['passeport','passport','passeports'],'passeport-philippe'],
   [['guide','kunrawee'],'guide-bangkok'],
   [['kessel','covankessel','velo','bike'],'velo-bangkok'],
   [['retour','return','bkkbru'],'vol-retour'],

@@ -764,7 +764,7 @@
   <div style="padding:16px 16px 0"><button class="assur-edit" style="margin:0" onclick="relock()">🔒 Verrouiller l'app</button></div>
 
   <div class="disclaimer">Les informations ci-dessus (visa, taux de change, prises) sont données à titre indicatif et peuvent changer — pense à les <b>vérifier avant le départ</b> (Affaires étrangères Belgique · diplomatie.belgium.be / consulat de Thaïlande).</div>
-  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v86</b> · mise à jour auto</div>
+  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v87</b> · mise à jour auto</div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -1420,7 +1420,7 @@ function renderResaGroups(){
   document.getElementById('resa-count').textContent=withDoc+' / '+total+' réservations avec document';
 }
 /* ===================== VISIONNEUSE DE DOCUMENT (dans l'app) ===================== */
-const APP_V='86'; /* bump à chaque changement de contenu des docs/ */
+const APP_V='87'; /* bump à chaque changement de contenu des docs/ */
 function openDoc(url,title){
   document.getElementById('doc-title').textContent=title||'Document';
   document.getElementById('doc-frame').src=url+(url.indexOf('?')<0?('?v='+APP_V):'');
@@ -1498,12 +1498,25 @@ async function openResa(key,label){
   }
   view.innerHTML=head+body;
 }
+async function compressImage(file){
+  if(!file||!file.type||file.type.indexOf('image/')!==0)return file; /* PDF & non-images inchangés */
+  try{
+    const bmp=await createImageBitmap(file);
+    const maxDim=1800;let w=bmp.width,h=bmp.height;
+    if(Math.max(w,h)>maxDim){const s=maxDim/Math.max(w,h);w=Math.round(w*s);h=Math.round(h*s);}
+    const c=document.createElement('canvas');c.width=w;c.height=h;
+    c.getContext('2d').drawImage(bmp,0,0,w,h);
+    const blob=await new Promise(res=>c.toBlob(res,'image/jpeg',0.8));
+    if(blob&&blob.size<file.size){return new File([blob],(file.name||'photo').replace(/\.(png|heic|heif|webp|jpeg|jpg)$/i,'')+'.jpg',{type:'image/jpeg'});}
+    return file;
+  }catch(e){return file;}
+}
 function uploadResa(key,label){
   const inp=document.createElement('input');inp.type='file';inp.accept='application/pdf,image/*';inp.multiple=true;
   inp.onchange=async e=>{
     const files=[...e.target.files];if(!files.length)return;
     document.getElementById('resa-view').innerHTML='<div style="color:var(--muted);font-size:.85rem;text-align:center;padding:10px">Enregistrement…</div>';
-    try{for(const f of files){await FileDB.put(newFileId(key),f,f.name);}}catch(err){document.getElementById('resa-view').innerHTML='<div style="color:#c0392b">Erreur : '+err.message+'</div>';return;}
+    try{for(const f of files){const cf=await compressImage(f);await FileDB.put(newFileId(key),cf,cf.name);}}catch(err){document.getElementById('resa-view').innerHTML='<div style="color:#c0392b;font-size:.85rem;text-align:center;padding:10px">Erreur ('+err.name+') : '+err.message+'<br>Si « quota », supprime d\'anciens fichiers ou utilise le Drive.</div>';return;}
     await refreshFileIds();refreshResaMarks();openResa(key,label);
   };
   inp.click();

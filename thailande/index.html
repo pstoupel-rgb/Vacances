@@ -283,6 +283,20 @@
   .urg-k{font-size:.82rem;}
   .urg-num{font-size:1.05rem;font-weight:800;text-decoration:none;color:#fff;letter-spacing:.03em;}
 
+  .pp-card{margin:12px 16px 0;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+  .pp-sum{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:.86rem;font-weight:700;color:#8a2e2e;}
+  .pp-sum::-webkit-details-marker{display:none;}
+  .pp-chev{transition:transform .2s;font-size:.9rem;color:var(--muted);}
+  .pp-card[open] .pp-chev{transform:rotate(90deg);}
+  .pp-body{padding:2px 16px 16px;}
+  .pp-step{display:flex;gap:11px;padding:9px 0;border-top:1px solid var(--border);align-items:flex-start;}
+  .pp-step:first-child{border-top:none;}
+  .pp-no{flex:none;width:22px;height:22px;border-radius:50%;background:#8a2e2e;color:#fff;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .pp-step b{font-size:.82rem;color:var(--text);}
+  .pp-sub{font-size:.75rem;color:var(--muted);line-height:1.45;margin-top:3px;}
+  .pp-sub a,.pp-step a{color:#8a2e2e;font-weight:700;text-decoration:none;}
+  .pp-docs,.pp-tip{font-size:.73rem;line-height:1.45;color:var(--text);margin-top:11px;padding:10px 12px;border-radius:10px;background:var(--bg-soft,rgba(138,46,46,.06));}
+  .pp-tip{margin-top:8px;}
   .assur-card{margin:12px 16px 0;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:15px 17px;box-shadow:var(--shadow);}
   .assur-title{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:7px;}
   .assur-field{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--border);}
@@ -753,6 +767,17 @@
     <div class="urg-row"><span class="urg-k">Ambassade de Belgique (Bangkok)</span><a class="urg-num" href="tel:+6621081800">+66 2 108 1800</a></div>
   </div>
 
+  <details class="pp-card">
+    <summary class="pp-sum"><span>🛂 En cas de perte / vol de passeport</span><span class="pp-chev">▸</span></summary>
+    <div class="pp-body">
+      <div class="pp-step"><span class="pp-no">1</span><div><b>Déclare à la Tourist Police</b><div class="pp-sub">Appelle le <a href="tel:1155">1155</a> (anglophone) ou va au poste le plus proche. Récupère le <b>procès-verbal</b> (police report) — indispensable pour la suite.</div></div></div>
+      <div class="pp-step"><span class="pp-no">2</span><div><b>Contacte l'Ambassade de Belgique (Bangkok)</b><div class="pp-sub"><a href="tel:+6621081800">+66 2 108 1800</a> · Sathorn City Tower, 175 South Sathorn Rd. Ils délivrent un <b>titre de voyage provisoire (ETD)</b> pour rentrer — compte 24 à 48 h.</div></div></div>
+      <div class="pp-step"><span class="pp-no">3</span><div><b>Préviens l'assurance</b><div class="pp-sub">Europ Assistance (Redion) <a href="tel:+3225337575">+32 2 533 75 75</a> · police 6000209778. Ils aident pour les démarches et les frais.</div></div></div>
+      <div class="pp-docs">📂 <b>À fournir à l'ambassade :</b> copie du passeport perdu (📱 dans Documents), 1-2 photos d'identité, le police report, et ta carte d'identité belge (preuve de nationalité).</div>
+      <div class="pp-tip">💡 <b>Prévention :</b> originaux au coffre de l'hôtel, ne porte jamais les 4 passeports ensemble, glisse 2 photos d'identité par personne dans la valise. Si la perte arrive sur une île, prévois 2-3 j pour remonter à Bangkok.</div>
+    </div>
+  </details>
+
   <div class="assur-card">
     <div class="assur-title">🛡️ Assurance voyage</div>
     <div class="assur-field"><span class="assur-k">Compagnie</span><span class="assur-v" id="as-comp"></span></div>
@@ -764,7 +789,7 @@
   <div style="padding:16px 16px 0"><button class="assur-edit" style="margin:0" onclick="relock()">🔒 Verrouiller l'app</button></div>
 
   <div class="disclaimer">Les informations ci-dessus (visa, taux de change, prises) sont données à titre indicatif et peuvent changer — pense à les <b>vérifier avant le départ</b> (Affaires étrangères Belgique · diplomatie.belgium.be / consulat de Thaïlande).</div>
-  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v87</b> · mise à jour auto</div>
+  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v88</b> · mise à jour auto</div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -1420,7 +1445,7 @@ function renderResaGroups(){
   document.getElementById('resa-count').textContent=withDoc+' / '+total+' réservations avec document';
 }
 /* ===================== VISIONNEUSE DE DOCUMENT (dans l'app) ===================== */
-const APP_V='87'; /* bump à chaque changement de contenu des docs/ */
+const APP_V='88'; /* bump à chaque changement de contenu des docs/ */
 function openDoc(url,title){
   document.getElementById('doc-title').textContent=title||'Document';
   document.getElementById('doc-frame').src=url+(url.indexOf('?')<0?('?v='+APP_V):'');

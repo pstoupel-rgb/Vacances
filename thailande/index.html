@@ -696,6 +696,11 @@
 
 <!-- ============ INFOS ============ -->
 <div class="page page-content" id="page-infos">
+  <div class="section" style="padding:14px 16px 0">
+    <div class="section-hdr">📱 Rappels — re-confirmations WhatsApp</div>
+    <div style="font-size:.72rem;color:var(--muted);margin:-4px 2px 10px">La veille de chaque prise en charge, clique sur « Envoyer sur WhatsApp » : le message pré-rempli s'ouvre, tu n'as plus qu'à l'envoyer.</div>
+    <div id="rappels-list"></div>
+  </div>
   <div class="info-grid">
     <div class="info-tile"><div class="it-ic">💵</div><div class="it-k">Monnaie</div><div class="it-v">Baht (฿)</div><div class="it-note">1 € ≈ 38 ฿ · taux indicatif</div></div>
     <div class="info-tile"><div class="it-ic">🕐</div><div class="it-k">Décalage</div><div class="it-v">+6 h</div><div class="it-note">l'hiver (+5 h l'été) · UTC+7</div></div>
@@ -759,7 +764,7 @@
   <div style="padding:16px 16px 0"><button class="assur-edit" style="margin:0" onclick="relock()">🔒 Verrouiller l'app</button></div>
 
   <div class="disclaimer">Les informations ci-dessus (visa, taux de change, prises) sont données à titre indicatif et peuvent changer — pense à les <b>vérifier avant le départ</b> (Affaires étrangères Belgique · diplomatie.belgium.be / consulat de Thaïlande).</div>
-  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v81</b> · mise à jour auto</div>
+  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v82</b> · mise à jour auto</div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -1412,7 +1417,7 @@ function renderResaGroups(){
   document.getElementById('resa-count').textContent=withDoc+' / '+total+' réservations avec document';
 }
 /* ===================== VISIONNEUSE DE DOCUMENT (dans l'app) ===================== */
-const APP_V='81'; /* bump à chaque changement de contenu des docs/ */
+const APP_V='82'; /* bump à chaque changement de contenu des docs/ */
 function openDoc(url,title){
   document.getElementById('doc-title').textContent=title||'Document';
   document.getElementById('doc-frame').src=url+(url.indexOf('?')<0?('?v='+APP_V):'');
@@ -1512,7 +1517,9 @@ function refreshResaMarks(){
 }
 
 /* ===================== ASSURANCE ===================== */
-let ASSUR=lget('assur',{comp:'Allianz',num:'',tel:''});
+let ASSUR=lget('assur',{comp:'Europ Assistance (Redion)',num:'6000209778',tel:'+32 2 533 75 75'});
+/* migration : remplace l'ancien défaut vide (Allianz) par Europ Assistance */
+if(ASSUR&&(!ASSUR.num)&&(!ASSUR.comp||ASSUR.comp==='Allianz')){ASSUR={comp:'Europ Assistance (Redion)',num:'6000209778',tel:'+32 2 533 75 75'};try{lset('assur',ASSUR);}catch(e){}}
 function renderAssur(){
   const set=(id,v,tel)=>{const el=document.getElementById(id);if(v){el.textContent=v;el.classList.remove('empty');if(tel){el.innerHTML='<a href="tel:'+v.replace(/\s/g,'')+'" style="color:var(--brown);text-decoration:none">📞 '+v+'</a>';}}else{el.textContent='À renseigner';el.classList.add('empty');}};
   set('as-comp',ASSUR.comp);set('as-num',ASSUR.num);set('as-tel',ASSUR.tel,true);
@@ -1626,8 +1633,31 @@ async function init(){
   renderResaGroups();
   renderAssur();
   renderPhrases();
+  renderRappels();
   try{convEur();}catch(e){}
   setInterval(renderCountdown,30000);
+}
+/* ===================== RAPPELS WHATSAPP ===================== */
+const RAPPELS=[
+  {when:'18 déc',ic:'🚲',who:'Co van Kessel (vélo)',sub:'confirmer le tour du 18 déc · 14h',num:'66891152537',msg:'Hello, Philippe Stoupel here (booking #6a90015400b6f, 4 pax). Confirming our bike tour today 18 Dec, 14:00, at River City Bangkok. See you there!'},
+  {when:'18 déc',ic:'🧭',who:'Guide Kunrawee',sub:'confirmer le tour du 19 déc · 9h',num:'66876591666',msg:'Hello Kunrawee, this is Philippe Stoupel. Confirming our private Bangkok tour tomorrow 19 Dec at 9:00 AM, pickup at Sivatel Bangkok Hotel. Looking forward to it — thank you!'},
+  {when:'21 déc',ic:'🐘',who:'Elephant Rescue Park',sub:'confirmer pickup 22 déc · 6h30',num:'66965939289',msg:'Hello, this is Philippe Stoupel (family of 4). Confirming our Elephant Rescue Park tour tomorrow 22 Dec — pickup 6:30 AM at Pingviman Hotel lobby. Thank you!'},
+  {when:'24 déc',ic:'🚤',who:'Lanta GZ — arrivée',sub:'confirmer speedboat 25 déc · 14h30',num:'66855924778',msg:'Hello, Philippe Stoupel. Confirming our private speedboat tomorrow 25 Dec — pickup 2:30 PM at Nopparat Thara Pier, to Nirvana Beach Resort (Koh Lanta), 2+2 pax. Thank you!'},
+  {when:'26 déc',ic:'🤿',who:'Lanta GZ — Koh Rok',sub:'confirmer excursion 27 déc · 8h',num:'66855924778',msg:'Hello, Philippe Stoupel. Confirming our Koh Rok & Koh Haa excursion tomorrow 27 Dec — pickup 8:00 AM at Nirvana reception, 4 pax. Thank you!'},
+  {when:'28 déc',ic:'🚤',who:'Lanta GZ — départ',sub:'confirmer speedboat 29 déc → Santhiya',num:'66855924778',msg:'Hello, Philippe Stoupel. Confirming our private speedboat tomorrow 29 Dec, Koh Lanta to Santhiya (Koh Yao Yai), 2+2 pax. What time is the pickup at Nirvana? Thank you!'},
+  {when:'31 déc',ic:'✈️',who:'Santhiya — départ',sub:'confirmer transfert 1er janv · 15h',num:'66909196969',msg:'Hello, Philippe Stoupel (booking 889229). Confirming our departure transfer 1 Jan — pickup 3:00 PM to Phuket Airport (flight TG218 19:25), 2 adults + 2 children. Thank you!'}
+];
+function renderRappels(){
+  const el=document.getElementById('rappels-list');if(!el)return;
+  el.innerHTML=RAPPELS.map(r=>{
+    const href='https://wa.me/'+r.num+'?text='+encodeURIComponent(r.msg);
+    return '<div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow)">'
+      +'<div style="font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--caramel)">📅 à envoyer le '+r.when+' (veille)</div>'
+      +'<div style="font-size:.95rem;font-weight:800;margin-top:3px">'+r.ic+' '+r.who+'</div>'
+      +'<div style="font-size:.8rem;color:var(--muted);margin:1px 0 10px">'+r.sub+'</div>'
+      +'<a href="'+href+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:#25D366;color:#fff;font-weight:800;font-size:.9rem;padding:11px;border-radius:11px">💬 Envoyer sur WhatsApp</a>'
+      +'</div>';
+  }).join('');
 }
 /* ===================== PHRASES THAÏ (audio) ===================== */
 const THAI_PHRASES=[

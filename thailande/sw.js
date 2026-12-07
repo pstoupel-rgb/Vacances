@@ -1,5 +1,5 @@
 /* Service worker — Thaïlande */
-const CACHE = 'thai-v88';
+const CACHE = 'thai-v89';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './icon.svg',
   './docs/airasia.html', './docs/santhiya-hotel.html', './docs/transfert-500rai.html',
@@ -7,7 +7,7 @@ const ASSETS = [
   './docs/excursion-lanta.html', './docs/500rai-spa.html', './docs/santhiya-spa.html',
   './docs/santhiya-ayurvana.html',
   './docs/guide-bangkok.html', './docs/guide-chiangmai.html', './docs/guide-kohlanta.html',
-  './docs/guide-khaosok.html', './docs/guide-kohyaoyai.html',
+  './docs/guide-khaosok.html', './docs/guide-kohyaoyai.html', './docs/parc-mukolanta.html',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'
 ];

@@ -759,7 +759,7 @@
   <div style="padding:16px 16px 0"><button class="assur-edit" style="margin:0" onclick="relock()">🔒 Verrouiller l'app</button></div>
 
   <div class="disclaimer">Les informations ci-dessus (visa, taux de change, prises) sont données à titre indicatif et peuvent changer — pense à les <b>vérifier avant le départ</b> (Affaires étrangères Belgique · diplomatie.belgium.be / consulat de Thaïlande).</div>
-  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v77</b> · mise à jour auto</div>
+  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v78</b> · mise à jour auto</div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -917,12 +917,12 @@ const PLAN=[
     ]},
     {n:6,name:'Envol vers le sud',vibe:'✈️',date:'Mer 23 déc',items:[
       {time:'08h10',dot:'plane',ic:'✈️',t:'Vol Chiang Mai → Surat Thani',sub:'Thai AirAsia FD5420 · direct · arrivée 10h05',resa:'vol-cnx-urt',rl:'Vol Chiang Mai → Surat Thani',waze:'9.1326,99.1355'},
-      {time:'~10h30',dot:'boat',ic:'🚐',t:'Transfert Surat Thani → 500 Rai',sub:'Réservé via le resort · route ~1h15 → ponton, puis bateau sur le lac',resa:'transfert-khaosok',rl:'Transfert Surat Thani → 500 Rai',waze:'8.9755,98.7930'}
+      {time:'11h',dot:'boat',ic:'🚐',t:'Transfert Surat Thani → 500 Rai',sub:'Pickup 11h00 · van ~1h → ponton Ratchaprapha ~12h · bateau 13h30 (~1h30)',resa:'transfert-khaosok',rl:'Transfert Surat Thani → 500 Rai',waze:'8.9755,98.7930'}
     ]}
   ]},
   {step:'Khao Sok', days:[
     {n:7,name:'Le lac émeraude',vibe:'🛶',date:'Mer 23 déc',items:[
-      {time:'',dot:'hotel',ic:'🛶',t:'Check-in — 500 Rai Floating Resort',sub:'2 nuits · bungalow flottant sur le lac Cheow Lan',resa:'hotel-khaosok',rl:'500 Rai Floating Resort (Khao Sok)',waze:'8.9760,98.6870'},
+      {time:'~15h',dot:'hotel',ic:'🛶',t:'Check-in — 500 Rai Floating Resort',sub:'2 nuits · bungalow flottant sur le lac Cheow Lan',resa:'hotel-khaosok',rl:'500 Rai Floating Resort (Khao Sok)',waze:'8.9760,98.6870'},
       {time:'Soir',dot:'free',ic:'🌄',t:'Coucher de soleil sur le lac',sub:'Falaises karstiques & jungle'}
     ]},
     {n:8,name:'Réveillon sur le lac',vibe:'🎄',date:'Jeu 24 déc',items:[
@@ -984,7 +984,7 @@ const RESA=[
     {key:'hotel-kohyao',ic:'🏖️',name:'Santhiya Koh Yao Yai',desc:'29 déc → 1er janv · Nouvel An',stay:{place:'Koh Yao Yai',grp:'Koh Yao Yai',ci:'29 déc',co:'1 janv',nights:3,room:'Deluxe Sea View · 2 ch.'},mailq:'Santhiya Koh Yao Yai',info:['Santhiya Koh Yao Yai Resort & Spa','Check-in 29 déc · check-out 1er janv · Nouvel An','Famille 4 pers · 2 chambres','Réf. 900362810073','Transfert speedboat inclus (voir Transferts)'],local:[{n:'Confirmation Santhiya',u:'docs/santhiya-hotel.html'}],web:'https://www.santhiya.com',webLabel:'Site du resort'}
   ]},
   {label:'Transferts',ic:'🚐',items:[
-    {key:'transfert-khaosok',ic:'🚐',name:'Surat Thani → 500 Rai',desc:'✓ Réservé & payé · via le resort · 23 déc',mailq:'500 Rai Floating Resort',info:['✓ Réservé et payé via le resort 500 Rai','Surat Thani (aéroport) → ponton → bateau lac Cheow Lan','23 déc · le resort reconfirme 7 jours avant','Lié à la réservation 500 Rai 6325031288'],local:[{n:'Détail du transfert',u:'docs/transfert-500rai.html'}]},
+    {key:'transfert-khaosok',ic:'🚐',name:'Surat Thani → 500 Rai',desc:'✓ Réservé & payé · via le resort · 23 déc',mailq:'500 Rai Floating Resort',info:['✓ Réservé et payé via le resort 500 Rai (13 000 ฿)','Pickup aéroport Surat Thani 11h00 (van privé)','Ponton Ratchaprapha ~12h00 · joining boat 13h30','Bateau ~1h30 → arrivée resort ~15h00','23 déc · le resort reconfirme 7 jours avant','Lié à la réservation 500 Rai 6325031288'],local:[{n:'Détail du transfert',u:'docs/transfert-500rai.html'}]},
     {key:'transfert-lanta',ic:'🚐',name:'Khao Sok → Koh Lanta',desc:'✓ Payé · 500 Rai → Nopparat Thara · 25 déc',mailq:'Nirvana Koh Lanta',info:['✓ Trajet 500 Rai réservé & payé (inclus dans le total 13 000 ฿)','25 déc : bateau 500 Rai 10h00 → Chiew Larn Pier ~11h15, puis van → Nopparat Thara Pier (Ao Nang, Krabi) ~14h30','⚠️ 500 Rai dessert le continent uniquement → dépose à Nopparat Thara Pier (Ao Nang), PAS sur Koh Lanta','Dernier tronçon Nopparat Thara → Nirvana : 🚤 speedboat privé Lanta GZ · 17 000 ฿ · dépose à l\'hôtel · ~1h30-2h','Pick-up 14h30 (2:30 PM) au Nopparat Thara Pier · 2+2 pax','✅ Acompte 10 000 ฿ versé · solde 7 000 ฿ le jour J (cash)','Lanta GZ · licence TAT 34/03351 · tél/WhatsApp +66 85 592 4778','Réf. 500 Rai 6325031288']},
     {key:'transfert-arr-kohyao',ic:'🚤',name:'Koh Lanta → Koh Yao Yai',desc:'🚤 Speedboat privé Lanta GZ · 29 déc · acompte versé',mailq:'Lanta GZ',tel:'+66855924778',telName:'Lanta GZ',info:['🚤 Speedboat PRIVÉ porte-à-porte via Lanta GZ · 29 déc','Nirvana → Saladan Pier → speedboat → Koh Yao Yai → van → Santhiya','Prix : 22 000 ฿ · 2+2 pax · ~1h30 de mer','✅ Acompte 10 000 ฿ versé · solde 12 000 ฿ le jour J (cash)','Lanta GZ · licence TAT 34/03351 · tél/WhatsApp +66 85 592 4778']},
     {key:'transfert-kohyao',ic:'✈️',name:'Koh Yao Yai → aéroport Phuket',desc:'✓ Payé · 1er janv · speedboat partagé + navette Santhiya',mailq:'Santhiya transfer',info:['✓ Réservé & payé via Santhiya','🚤 Transfert PARTAGÉ (join speedboat) + navette → aéroport Phuket','Santhiya Koh Yao Yai → aéroport de Phuket · 1er janv','Prise en charge au resort 15h00 (pour le vol TG218 · 19h25)','Coût réel 4 025 ฿ · 10 000 ฿ déjà payés → 5 975 ฿ en AVOIR à dépenser au resort','⚠️ L\'avoir doit être utilisé pendant le séjour (non remboursable)','Réf. 200425950073'],local:[{n:'Détail du transfert',u:'docs/transfert-santhiya.html'}]}
@@ -1409,7 +1409,7 @@ function renderResaGroups(){
   document.getElementById('resa-count').textContent=withDoc+' / '+total+' réservations avec document';
 }
 /* ===================== VISIONNEUSE DE DOCUMENT (dans l'app) ===================== */
-const APP_V='77'; /* bump à chaque changement de contenu des docs/ */
+const APP_V='78'; /* bump à chaque changement de contenu des docs/ */
 function openDoc(url,title){
   document.getElementById('doc-title').textContent=title||'Document';
   document.getElementById('doc-frame').src=url+(url.indexOf('?')<0?('?v='+APP_V):'');

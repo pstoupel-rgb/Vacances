@@ -794,7 +794,7 @@
   <div style="padding:16px 16px 0"><button class="assur-edit" style="margin:0" onclick="relock()">🔒 Verrouiller l'app</button></div>
 
   <div class="disclaimer">Les informations ci-dessus (visa, taux de change, prises) sont données à titre indicatif et peuvent changer — pense à les <b>vérifier avant le départ</b> (Affaires étrangères Belgique · diplomatie.belgium.be / consulat de Thaïlande).</div>
-  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v89</b> · mise à jour auto</div>
+  <div style="text-align:center;font-size:.62rem;color:var(--muted);padding:2px 0 18px">Thaïlande · <b>v90</b> · mise à jour auto</div>
 </div>
 
 <!-- ============ MODALS ============ -->
@@ -1052,19 +1052,16 @@ function findResaItem(key){for(const g of RESA)for(const it of g.items)if(it.key
 const PAY={
   'vol-aller':{s:'ok'},'vol-cnx-urt':{s:'ok'},'vol-hkt-bkk':{s:'ok'},'vol-retour':{s:'ok'},
   'train-cnx':{s:'ok'},
-  'hotel-bkk':{s:'ok'},'hotel-cnx':{s:'hotel',t:'11 965 ฿'},'hotel-khaosok':{s:'ok'},'hotel-lanta':{s:'ok'},'hotel-kohyao':{s:'ok'},
+  'hotel-bkk':{s:'ok'},'hotel-cnx':{s:'ok',t:'11 965 ฿ · payé'},'hotel-khaosok':{s:'ok'},'hotel-lanta':{s:'ok'},'hotel-kohyao':{s:'ok'},
   'taxi-bru-dep':{s:'ok',t:'47 € · payé'},'taxi-bru-ret':{s:'ok',t:'47 € · payé'},
   'transfert-khaosok':{s:'ok'},'transfert-lanta':{s:'ok'},'transfert-arr-kohyao':{s:'due',t:'acompte 20 000 ฿ versé · solde 19 000 ฿ (2 trajets)'},'transfert-kohyao':{s:'ok'},
-  'velo-bangkok':{s:'ok'},'guide-bangkok':{s:'onsite',t:'~6 500 ฿ cash'},'elephants':{s:'onsite',t:'17 300 ฿ cash (le jour J)'},'excursion-lanta':{s:'ok',t:'+ parc ~400฿/pers'}
+  'velo-bangkok':{s:'ok'},'guide-bangkok':{s:'ok',t:'~6 500 ฿ · payé'},'elephants':{s:'ok',t:'17 300 ฿ · payé'},'excursion-lanta':{s:'ok',t:'+ parc ~400฿/pers'}
 };
 const PAY_META={ok:{t:'Payé',c:'#1f7a45',b:'#e6f2ea',i:'✓'},hotel:{t:'À régler à l\'hôtel',c:'#a05c00',b:'#fbeede',i:'🏨'},onsite:{t:'Sur place',c:'#a05c00',b:'#fbeede',i:'💵'},due:{t:'À payer',c:'#b23b3b',b:'#fbe5e3',i:'⏳'},check:{t:'À vérifier',c:'#7a6a4a',b:'#efe7d8',i:'？'}};
 function payPill(key){const p=PAY[key];if(!p)return'';const m=PAY_META[p.s];return'<span class="pay-pill" style="background:'+m.b+';color:'+m.c+'">'+m.i+' '+m.t+(p.t?(' · '+p.t):'')+'</span>';}
 
 /* ===================== ÉCRAN PAIEMENTS ===================== */
 const PAY_ONSITE=[
-  {n:'Hôtel Pingviman (Chiang Mai)',sub:'À régler à l\'hôtel · 21-23 déc',thb:11965},
-  {n:'Guide Bangkok (journée privée)',sub:'Cash · 19 déc',thb:6500},
-  {n:'Elephant Rescue Park',sub:'Cash au guide · 22 déc · 3 ad. + 1 enf.',thb:17300},
   {n:'Transferts Lanta GZ — solde (arrivée + départ)',sub:'7 000 ฿ (25 déc) + 12 000 ฿ (29 déc) · acompte 20 000 ฿ déjà versé',thb:19000},
   {n:'Frais parc national — 500 Rai',sub:'340 ฿/ad + 170 ฿/enf · 23 déc',thb:1020},
   {n:'Frais parc national — Koh Rok & Haa',sub:'~400 ฿/pers · 27 déc',thb:1600}
@@ -1084,6 +1081,9 @@ const PAY_PAID=[
   {n:'Transfert Santhiya → Phuket',sub:'10 000 ฿ payé · partagé · 5 975 ฿ en avoir resort',eur:263},
   {n:'Excursion Koh Rok & Haa (Lanta GZ)',sub:'19 000 ฿ · 27 déc',eur:500},
   {n:'Tour à vélo Co van Kessel',sub:'4 370 ฿ · 18 déc',eur:115},
+  {n:'Guide Bangkok (journée privée)',sub:'6 500 ฿ cash · 19 déc',eur:171},
+  {n:'Hôtel Pingviman (Chiang Mai)',sub:'11 965 ฿ · 2 nuits · 21-23 déc',eur:315},
+  {n:'Elephant Rescue Park',sub:'17 300 ฿ cash · 22 déc · 3 ad. + 1 enf.',eur:455},
   {n:'Acompte transferts Lanta GZ',sub:'20 000 ฿ · arrivée + départ speedboat',eur:526}
 ];
 function eurOf(thb){return Math.round(thb/CONV_RATE);}
@@ -1450,7 +1450,7 @@ function renderResaGroups(){
   document.getElementById('resa-count').textContent=withDoc+' / '+total+' réservations avec document';
 }
 /* ===================== VISIONNEUSE DE DOCUMENT (dans l'app) ===================== */
-const APP_V='89'; /* bump à chaque changement de contenu des docs/ */
+const APP_V='90'; /* bump à chaque changement de contenu des docs/ */
 function openDoc(url,title){
   document.getElementById('doc-title').textContent=title||'Document';
   document.getElementById('doc-frame').src=url+(url.indexOf('?')<0?('?v='+APP_V):'');
